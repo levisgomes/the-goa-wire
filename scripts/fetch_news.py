@@ -5,7 +5,8 @@ import json
 import os
 import re
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
+from bs4 import BeautifulSoup
 import feedparser
 import requests
 
@@ -17,12 +18,11 @@ FEEDS = [
     {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in -site:epaper.heraldgoa.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Goan", "url": gnews_rss("site:thegoan.net Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in" + "/feed/", "default_cat": "Goa News"},
+    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
     {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
 ]
 
-# Must match at least ONE of these Goa-specific terms (always lowercase)
 KEYWORDS = [
     "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa",
     "vasco", "ponda", "calangute", "candolim", "anjuna", "baga", "colva",
@@ -33,15 +33,14 @@ KEYWORDS = [
     "feni", "goan association", "goan convention", "goan diaspora"
 ]
 
-# Skip articles containing any of these non-news / wire-filler terms (always lowercase)
 EXCLUDE_KEYWORDS = [
-    "epaper", "e-paper", "page_",
-    "horoscope", "zodiac", "tarot", "astrology", "easy recipes",
-    "lesser-known dish recipes", "stock market", "sensex", "nifty",
-    "bigg boss", "bollywood box office", "crossword", "sudoku"
+    "epaper", "e-paper", "page_", "horoscope", "zodiac", "tarot",
+    "astrology", "easy recipes", "lesser-known dish recipes",
+    "stock market", "sensex", "nifty", "bigg boss",
+    "bollywood box office", "crossword", "sudoku"
 ]
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
 DATA_DIR = Path("data/editions")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -60,6 +59,25 @@ def is_relevant(title: str, summary: str) -> bool:
     if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS):
         return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
+
+def extract_thumbnail(entry, article_url: str) -> str:
+    """Checks RSS media tags first, then follows link to read og:image preview."""
+    for media in entry.get("media_content", []) + entry.get("media_thumbnail", []):
+        if media.get("url", "").startswith("http"):
+            return media["url"]
+    try:
+        resp = requests.get(article_url, headers=HEADERS, timeout=8, allow_redirects=True)
+        if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
+            soup = BeautifulSoup(resp.text[:60000], "html.parser")
+            for prop in ("og:image", "twitter:image"):
+                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                if tag and tag.get("content"):
+                    img_url = urljoin(resp.url, tag["content"].strip())
+                    if img_url.startswith("http") and "google.com" not in img_url and "gstatic.com" not in img_url:
+                        return img_url
+    except Exception:
+        pass
+    return ""
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -116,6 +134,8 @@ def main():
             if category == "Goa News" and feed_cfg["default_cat"] != "Goa News":
                 category = feed_cfg["default_cat"]
 
+            image_url = extract_thumbnail(entry, link)
+
             articles.append({
                 "id": hashlib.sha1(link.encode()).hexdigest()[:12],
                 "title": title,
@@ -123,6 +143,7 @@ def main():
                 "published": entry.get("published", today),
                 "category": category,
                 "summary": summary,
+                "image": image_url,
                 "url": link,
             })
             added_for_source += 1
@@ -131,7 +152,8 @@ def main():
     out_file = DATA_DIR / f"{today}.json"
     out_file.write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
     (DATA_DIR / "latest.json").write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(articles)} strictly Goa-relevant stories to {out_file}")
+    with_imgs = sum(1 for a in articles if a.get("image"))
+    print(f"Saved {len(articles)} stories ({with_imgs} with thumbnails) to {out_file}")
 
 if __name__ == "__main__":
     main()

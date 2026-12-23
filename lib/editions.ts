@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type Article = { id: string; title: string; source: string; published: string; category: string; summary: string; url: string };
+export type Article = { id: string; title: string; source: string; published: string; category: string; summary: string; url: string; image?: string };
 export type Edition = { date: string; generated_at?: string; count?: number; articles: Article[] };
 const dir = path.join(process.cwd(), 'data', 'editions');
 export function editionDates(): string[] {
