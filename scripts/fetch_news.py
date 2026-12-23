@@ -14,20 +14,30 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"{host}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 FEEDS = [
-    {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "The Goan", "url": gnews_rss("site:thegoan.net", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "The Goan", "url": gnews_rss("site:thegoan.net Goa", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in" + "/feed/", "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
-    {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan" OR "Goans"', "CA", "CA:en"), "default_cat": "Diaspora"},
+    {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
 ]
 
+# Must match at least ONE of these Goa-specific terms (always lowercase)
 KEYWORDS = [
     "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa",
-    "vasco", "ponda", "calangute", "candolim", "anjuna", "bicholim",
-    "quepem", "canacona", "aldona", "saligao", "verna", "mopa", "dabolim",
-    "konkani", "mandovi", "zuari", "tiatr", "shigmo", "sao joao",
-    "fc goa", "churchill brothers", "feni", "goan association", "goan convention"
+    "vasco", "ponda", "calangute", "candolim", "anjuna", "baga", "colva",
+    "bicholim", "quepem", "canacona", "aldona", "saligao", "verna",
+    "siolim", "porvorim", "fatorda", "curchorem", "sanquelim", "pernem",
+    "mopa", "dabolim", "konkani", "mandovi", "zuari", "tiatr", "shigmo",
+    "sao joao", "fc goa", "churchill brothers", "dempos", "salgaocar",
+    "feni", "goan association", "goan convention", "goan diaspora"
+]
+
+# Skip articles containing any of these non-news / wire-filler terms (always lowercase)
+EXCLUDE_KEYWORDS = [
+    "horoscope", "zodiac", "tarot", "astrology", "easy recipes",
+    "lesser-known dish recipes", "stock market", "sensex", "nifty",
+    "bigg boss", "bollywood box office", "crossword", "sudoku"
 ]
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"}
@@ -37,17 +47,17 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_html(raw_html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
 
-def is_recent(entry, max_days: int = 7) -> bool:
+def is_recent(entry, max_days: int = 5) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
         return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
     return (datetime.datetime.now(datetime.timezone.utc) - pub_dt).days <= max_days
 
-def is_relevant(title: str, summary: str, source_name: str) -> bool:
-    if source_name in {"O Heraldo", "The Goan", "Gomantak Times", "The Navhind Times"}:
-        return True
+def is_relevant(title: str, summary: str) -> bool:
     blob = f"{title} {summary}".lower()
+    if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS):
+        return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
@@ -56,7 +66,9 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     if not api_key:
         return "Goa News", fallback or "Click through to read the full report from the original publisher."
     prompt = (
-        "Return ONLY valid JSON with keys 'category' (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports) "
+        "You are an editor for 'The Goa Wire'. First decide if this story is genuinely about Goa or the Goan diaspora. "
+        "If it is NOT relevant to Goa or Goans, return ONLY: {\"relevant\": false}. "
+        "Otherwise return ONLY valid JSON with keys 'relevant' (true), 'category' (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), "
         "and 'summary' (a neutral 2-sentence summary without copying verbatim).\n"
         f"Headline: {title}\nSnippet: {raw_summary}"
     )
@@ -65,6 +77,8 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
         resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
         text = re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip()
         parsed = json.loads(text)
+        if parsed.get("relevant") is False:
+            return "IRRELEVANT", ""
         return parsed.get("category", "Goa News"), parsed.get("summary", fallback)
     except Exception:
         return "Goa News", fallback
@@ -87,7 +101,7 @@ def main():
             title = clean_html(entry.get("title", ""))
             link = entry.get("link", "").strip()
             raw_summary = clean_html(entry.get("summary", "") or entry.get("description", ""))
-            if not title or not link or not is_recent(entry) or not is_relevant(title, raw_summary, feed_cfg["name"]):
+            if not title or not link or not is_recent(entry) or not is_relevant(title, raw_summary):
                 continue
 
             norm_key = re.sub(r"\W+", "", title.lower())[:60]
@@ -96,6 +110,8 @@ def main():
             seen_titles.add(norm_key)
 
             category, summary = summarize_with_gemini(title, raw_summary)
+            if category == "IRRELEVANT":
+                continue
             if category == "Goa News" and feed_cfg["default_cat"] != "Goa News":
                 category = feed_cfg["default_cat"]
 
@@ -114,8 +130,7 @@ def main():
     out_file = DATA_DIR / f"{today}.json"
     out_file.write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
     (DATA_DIR / "latest.json").write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(articles)} fresh stories to {out_file}")
+    print(f"Saved {len(articles)} strictly Goa-relevant stories to {out_file}")
 
 if __name__ == "__main__":
     main()
-
