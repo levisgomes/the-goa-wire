@@ -60,13 +60,26 @@ def is_relevant(title: str, summary: str) -> bool:
         return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
 
+from googlenewsdecoder import new_decoderv1
+
+def resolve_publisher_url(article_url: str) -> str:
+    if "news." + "google.com" in article_url:
+        try:
+            decoded = new_decoderv1(article_url, interval=0.5)
+            if decoded.get("status") and decoded.get("decoded_url"):
+                return decoded["decoded_url"]
+        except Exception:
+            pass
+    return article_url
+
 def extract_thumbnail(entry, article_url: str) -> str:
-    """Checks RSS media tags first, then follows link to read og:image preview."""
+    """Checks RSS media tags first, decodes Google News URLs, and reads og:image preview."""
     for media in entry.get("media_content", []) + entry.get("media_thumbnail", []):
         if media.get("url", "").startswith("http"):
             return media["url"]
+    target_url = resolve_publisher_url(article_url)
     try:
-        resp = requests.get(article_url, headers=HEADERS, timeout=8, allow_redirects=True)
+        resp = requests.get(target_url, headers=HEADERS, timeout=10, allow_redirects=True)
         if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
             soup = BeautifulSoup(resp.text[:60000], "html.parser")
             for prop in ("og:image", "twitter:image"):
