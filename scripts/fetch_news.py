@@ -14,7 +14,7 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"{host}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 FEEDS = [
-    {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in -site:epaper.heraldgoa.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Goan", "url": gnews_rss("site:thegoan.net Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in" + "/feed/", "default_cat": "Goa News"},
@@ -35,6 +35,7 @@ KEYWORDS = [
 
 # Skip articles containing any of these non-news / wire-filler terms (always lowercase)
 EXCLUDE_KEYWORDS = [
+    "epaper", "e-paper", "page_",
     "horoscope", "zodiac", "tarot", "astrology", "easy recipes",
     "lesser-known dish recipes", "stock market", "sensex", "nifty",
     "bigg boss", "bollywood box office", "crossword", "sudoku"
