@@ -38,8 +38,8 @@ export default function EditionView({ edition, previous, next, curator, curatorN
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/25 pt-5">
           <div><div className="text-[11px] uppercase tracking-[.22em] text-white/70">Current edition</div><div className="mt-1 font-serif text-xl">{dateLabel(`${edition.date}T12:00:00Z`)}</div></div>
           <nav aria-label="Edition archive" className="flex items-center gap-2 text-sm">
-            {previous ? <a className="rounded-full border border-white/40 px-4 py-2 transition hover:bg-white/15" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-white/20 px-4 py-2 text-white/45">← Previous day</span>}
-            {next ? <a className="rounded-full border border-white/40 px-4 py-2 transition hover:bg-white/15" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-white/20 px-4 py-2 text-white/45">Next day →</span>}
+            {previous ? <a className="rounded-full border border-white/40 px-4 py-2 font-bold transition hover:bg-white/15" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-white/20 px-4 py-2 font-bold text-white/45">← Previous day</span>}
+            {next ? <a className="rounded-full border border-white/40 px-4 py-2 font-bold transition hover:bg-white/15" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-white/20 px-4 py-2 font-bold text-white/45">Next day →</span>}
           </nav>
         </div>
       </div>
