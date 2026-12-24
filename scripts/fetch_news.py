@@ -10,7 +10,7 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
 RSS_FEEDS = [
     {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com", "default_cat": "Goa News"},
+    {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
 ]
 
@@ -46,7 +46,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_html(raw_html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
 
-def is_recent(entry, max_days: int = 5) -> bool:
+def is_recent(entry, max_days: int = 10) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed: return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
@@ -176,7 +176,8 @@ def main():
         try: feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
         except Exception: continue
         added = 0
-        for entry in feed.entries[:50]:
+        sorted_entries = sorted(feed.entries, key=lambda e: e.get('published_parsed') or (0,), reverse=True)
+        for entry in sorted_entries[:50]:
             if added >= 5: break
             title, link = clean_html(entry.get("title", "")), entry.get("link", "").strip()
             raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
