@@ -188,6 +188,7 @@ def main():
             seen_titles.add(nk)
             rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
             og_img, og_desc, _ = fetch_article_meta(link)
+            if "Chronicle" in feed_cfg["name"]: og_img = ""
             cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
             if cat == "IRRELEVANT": continue
             if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
