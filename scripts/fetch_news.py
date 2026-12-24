@@ -11,7 +11,6 @@ RSS_FEEDS = [
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in/feed/", "default_cat": "Goa News"},
-    {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
 ]
 
 DIRECT_SITES = [
