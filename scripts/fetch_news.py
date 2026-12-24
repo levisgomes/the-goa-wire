@@ -1,3 +1,4 @@
+import html
 import calendar, datetime, hashlib, json, os, re
 from pathlib import Path
 from urllib.parse import quote_plus, urljoin
@@ -44,9 +45,9 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chr
 DATA_DIR = Path("data/editions")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_html(raw_html: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or ""))).strip()
 
-def is_recent(entry, max_days: int = 10) -> bool:
+def is_recent(entry, max_days: int = 21) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed: return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
@@ -170,7 +171,7 @@ def main():
             seen_titles.add(nk)
             cat, summ = summarize_with_gemini(raw["title"], page_desc or raw["title"])
             if cat == "IRRELEVANT": continue
-            articles.append({"id": hashlib.sha1(raw["url"].encode()).hexdigest()[:12], "title": raw["title"], "source": site_cfg["name"], "published": today, "category": cat, "summary": summ, "image": img_url or CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"), "url": raw["url"]})
+            articles.append({"id": hashlib.sha1(raw["url"].encode()).hexdigest()[:12], "title": raw["title"], "source": site_cfg["name"], "published": today, "category": cat, "summary": summ, "image": img_url or ("/images/thumbs/goa-chronicle.jpg" if "Chronicle" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": raw["url"]})
             added += 1
     for feed_cfg in RSS_FEEDS:
         try: feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
@@ -190,7 +191,7 @@ def main():
             cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
             if cat == "IRRELEVANT": continue
             if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
-            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else "/images/thumbs/gomantak-times.jpg" if "Gomantak" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": link})
+            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else "/images/thumbs/gomantak-times.jpg" if "Gomantak" in feed_cfg["name"] else ("/images/thumbs/goa-chronicle.jpg" if "Chronicle" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"))), "url": link})
             added += 1
     edition = {"date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(articles), "articles": articles}
     for fn in (f"{today}.json", "latest.json"): (DATA_DIR / fn).write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
