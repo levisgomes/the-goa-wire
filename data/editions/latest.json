@@ -1,58 +1,8 @@
 {
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T11:44:28.893364+00:00",
-  "count": 20,
+  "generated_at": "2026-12-24T12:09:49.988802+00:00",
+  "count": 15,
   "articles": [
-    {
-      "id": "3109be68a998",
-      "title": "In damp Goa monsoon, some warm cheer for tourism",
-      "source": "Gomantak Times",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "As the skyline turns gloomy with rain clouds waiting to burst, the good news for tourism stakeholders in Goa is that the off-season is bringing a group of forei",
-      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-11%2Fj69iqo1c%2Fgoa-beach-monsoons.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "url": "https://www.gomantaktimes.com/news/goa/in-damp-goa-monsoon-some-warm-cheer-for-tourism"
-    },
-    {
-      "id": "b7cff53ea184",
-      "title": "Goa's new RORO ferry service set to boost tourism appeal",
-      "source": "Gomantak Times",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "Come July 14, the scenic Ribandar–Chorao ferry crossing in Goa will get a major upgrade with the introduction of the state’s first Roll-On/Roll-Off (RORO) ferry",
-      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-10%2Fmlhfq990%2FRORO-Ferry-Goa-Ribandar-Chorao-Ferry?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "url": "https://www.gomantaktimes.com/news/goa/goas-new-roro-ferry-service-set-to-boost-tourism-appeal"
-    },
-    {
-      "id": "fe011e7446d9",
-      "title": "Goa without its green is Goa gone",
-      "source": "Gomantak Times",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "Halia sits with her mother along the promenade after their last walk along the coast before they return home, after spending a month in their second home in Goa",
-      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-09%2Fkxitz6ft%2Fgoa-beach.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "url": "https://www.gomantaktimes.com/news/goa/goa-without-its-green-is-goa-gone"
-    },
-    {
-      "id": "c177ec65d951",
-      "title": "Rain or moonshine, North Goa stays awake at night",
-      "source": "Gomantak Times",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "The rains do not seem to have hampered nightlife in North Goa with tourists still able to enjoy Bollywood beats well into the early morning despite raindrops dr",
-      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-07%2Flxlduq7e%2Fnightlife-goa?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "url": "https://www.gomantaktimes.com/news/goa/rain-or-moonshine-north-goa-stays-awake-at-night"
-    },
-    {
-      "id": "8fb0c618c78f",
-      "title": "Beyond beaches, love for horticulture blooms in Goan hearts",
-      "source": "Gomantak Times",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "The monsoon rains have taken Goa by storm, and drone images of the waterlogged streets make the city resemble the Venice of the East. Plastic waste dumped into",
-      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-06%2F0gleaa79%2Fterrace-garden-in-goa.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-      "url": "https://www.gomantaktimes.com/news/goa/beyond-beaches-love-for-horticulture-blooms-goan-hearts"
-    },
     {
       "id": "5f0b27176458",
       "title": "Bicholim to Get 20-Lakh-Litre Water Tank at Lamgaon-Pajwada for Rs 2.07 Crore",

@@ -46,7 +46,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_html(raw_html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
 
-def is_recent(entry, max_days: int = 5) -> bool:
+def is_recent(entry, max_days: int = 3) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed: return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
@@ -57,13 +57,26 @@ def is_relevant(title: str, summary: str) -> bool:
     if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS): return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
 
-def fetch_article_meta(article_url: str) -> tuple[str, str]:
-    if "news." + "google.com" in article_url: return "", ""
+def is_fresh_iso(date_str: str, max_days: int = 3) -> bool:
+    if not date_str:
+        return False
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", date_str)
+    if not m:
+        return False
+    try:
+        pub_date = datetime.date.fromisoformat(m.group(1))
+        return (datetime.date.today() - pub_date).days <= max_days
+    except Exception:
+        return False
+
+def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
+    if "news." + "google.com" in article_url: return "", "", True
     try:
         resp = requests.get(article_url, headers=HEADERS, timeout=10, allow_redirects=True)
         if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
-            soup = BeautifulSoup(resp.text[:70000], "html.parser")
-            img_url, desc = "", ""
+            html_chunk = resp.text[:90000]
+            soup = BeautifulSoup(html_chunk, "html.parser")
+            img_url, desc, pub_raw = "", "", ""
             for prop in ("og:image", "twitter:image"):
                 tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
                 if tag and tag.get("content"):
@@ -74,9 +87,21 @@ def fetch_article_meta(article_url: str) -> tuple[str, str]:
                 tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
                 if tag and tag.get("content"):
                     desc = clean_html(tag["content"]); break
-            return img_url, desc
+            for prop in ("article:published_time", "og:published_time", "publish-date", "date"):
+                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                if tag and tag.get("content"):
+                    pub_raw = tag["content"].strip(); break
+            if not pub_raw:
+                time_tag = soup.find("time", attrs={"datetime": True})
+                if time_tag:
+                    pub_raw = time_tag["datetime"].strip()
+            if not pub_raw:
+                m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html_chunk)
+                if m:
+                    pub_raw = m.group(1)
+            return img_url, desc, is_fresh_iso(pub_raw, max_days=3)
     except Exception: pass
-    return "", ""
+    return "", "", False
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -116,8 +141,8 @@ def main():
             if added >= 5: break
             nk = re.sub(r"\W+", "", raw["title"].lower())[:60]
             if nk in seen_titles: continue
-            img_url, page_desc = fetch_article_meta(raw["url"])
-            if not is_relevant(raw["title"], page_desc): continue
+            img_url, page_desc, is_fresh = fetch_article_meta(raw["url"])
+            if not is_fresh or not is_relevant(raw["title"], page_desc): continue
             seen_titles.add(nk)
             cat, summ = summarize_with_gemini(raw["title"], page_desc or raw["title"])
             if cat == "IRRELEVANT": continue
@@ -136,7 +161,7 @@ def main():
             if nk in seen_titles: continue
             seen_titles.add(nk)
             rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
-            og_img, og_desc = fetch_article_meta(link)
+            og_img, og_desc, _ = fetch_article_meta(link)
             cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
             if cat == "IRRELEVANT": continue
             if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
