@@ -9,8 +9,8 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 RSS_FEEDS = [
-    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa when:7d", "IN", "IN:en"), "default_cat": "Goa News"},
+    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa when:7d", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
 ]
@@ -110,7 +110,7 @@ def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
-    is_dup = re.sub(r"\W+", "", raw_summary.lower()).startswith(re.sub(r"\W+", "", clean_title.lower())[:35])
+    is_dup = (not raw_summary) or (re.sub(r"\W+", "", raw_summary.lower()) == re.sub(r"\W+", "", clean_title.lower()))
     usable_snippet = "" if is_dup else raw_summary
     fallback = (usable_snippet[:260].rsplit(" ", 1)[0] + "...") if len(usable_snippet) > 260 else usable_snippet
     if not api_key: return "Goa News", fallback
