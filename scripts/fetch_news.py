@@ -8,13 +8,13 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 RSS_FEEDS = [
+    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
 ]
 
 DIRECT_SITES = [
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/feed", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
 ]
@@ -176,7 +176,7 @@ def main():
         try: feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
         except Exception: continue
         added = 0
-        for entry in feed.entries[:20]:
+        for entry in feed.entries[:50]:
             if added >= 5: break
             title, link = clean_html(entry.get("title", "")), entry.get("link", "").strip()
             raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
@@ -189,7 +189,7 @@ def main():
             cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
             if cat == "IRRELEVANT": continue
             if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
-            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": link})
+            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else "/images/thumbs/gomantak-times.jpg" if "Gomantak" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": link})
             added += 1
     edition = {"date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(articles), "articles": articles}
     for fn in (f"{today}.json", "latest.json"): (DATA_DIR / fn).write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
