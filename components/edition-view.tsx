@@ -20,8 +20,9 @@ export default function EditionView({ edition, previous, next, curator, curatorN
     return matchFilter && text.includes(query.toLowerCase());
   }), [articles, filter, query]);
   const groups = Array.from(new Set(articles.map((a) => a.category)));
+  const allFilters = Array.from(new Set(["All", "Top Stories", ...filters.slice(2), ...groups]));
   const anchorFor = (category: string) => `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-  const anchorGroups = groups.length ? groups : ['Goa News'];
+  const anchorGroups = allFilters;
 
   return <>
     <header className="relative isolate min-h-[380px] overflow-hidden bg-ink text-white md:min-h-[440px]">
@@ -55,7 +56,7 @@ export default function EditionView({ edition, previous, next, curator, curatorN
       <section id="stories-feed" className="min-w-0 scroll-mt-6" aria-label="Edition stories">
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-1 text-xs font-semibold uppercase tracking-[.2em] text-saffron">The daily briefing</p><h2 className="font-serif text-3xl text-ink">Stories worth your time</h2></div><p className="text-sm text-[#758078]">{articles.length} stories · {dateLabel(`${edition.date}T12:00:00Z`)}</p></div>
         <label className="relative mb-5 block"><span className="sr-only">Search stories</span><span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#89938b]">⌕</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search headlines, topics, sources…" className="w-full rounded-xl border border-[#e1ded5] bg-white py-3.5 pl-11 pr-4 text-sm outline-none transition placeholder:text-[#9a9f98] focus:border-leaf focus:ring-2 focus:ring-leaf/10" /></label>
-        <div className="mb-7 flex gap-2 overflow-x-auto pb-1">{filters.map((item) => <button key={item} onClick={() => setFilter(item)} className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${filter === item ? 'bg-ink text-white' : 'border border-[#dfddd5] bg-transparent text-[#68756c] hover:bg-white'}`}>{item}</button>)}</div>
+        <div className="mb-7 flex gap-2 overflow-x-auto pb-1">{allFilters.map((item) => <button key={item} onClick={() => { setFilter(item); document.getElementById('stories-feed')?.scrollIntoView({ behavior: 'smooth' }); }} className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${filter === item ? 'bg-ink text-white' : 'border border-[#dfddd5] bg-transparent text-[#68756c] hover:bg-white'}`}>{item}</button>)}</div>
         {stories.length ? <div className="space-y-4">{stories.map((article, index) => <StoryCard key={article.id || `${article.title}-${index}`} article={article} featured={filter === 'Top Stories' || (filter === 'All' && index === 0)} />)}</div> : <div className="rounded-2xl border border-dashed border-[#d5d2c8] px-6 py-14 text-center"><p className="font-serif text-xl text-ink">No stories found</p><p className="mt-2 text-sm text-[#778078]">Try another search or category.</p></div>}
         <p className="mt-8 text-xs leading-5 text-[#8a908a]">Headlines and summaries are provided for news discovery. All reporting belongs to the original publishers; follow the source link to read the full story.</p>
       </section>
