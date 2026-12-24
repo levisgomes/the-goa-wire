@@ -9,7 +9,6 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 RSS_FEEDS = [
-    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa when:7d", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa when:7d", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
@@ -115,7 +114,7 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     fallback = (usable_snippet[:260].rsplit(" ", 1)[0] + "...") if len(usable_snippet) > 260 else usable_snippet
     if not api_key: return "Goa News", fallback
     prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {usable_snippet or 'No snippet provided; summarize context briefly from the headline.'}'
-    endpoint = "https://generativelanguage." + "googleapis.com{api_key}"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     try:
         resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
         parsed = json.loads(re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
