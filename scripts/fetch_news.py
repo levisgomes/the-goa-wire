@@ -204,9 +204,22 @@ def is_recent_date(value: Any, max_days: int = MAX_AGE_DAYS) -> bool:
     return now - timedelta(days=max_days) <= dt <= now + timedelta(hours=12)
 
 
+GOA_TERMS = [
+    "goa", "goan", "goans", "panaji", "panjim", "margao", "vasco", "mapusa",
+    "ponda", "bicholim", "pernem", "canacona", "quepem", "salcete", "bardez",
+    "tiswadi", "mormugao", "sanguem", "dharbandora", "sattari", "calangute",
+    "baga", "anjuna", "candolim", "colva", "benaulim", "porvorim", "dabolim",
+    "mopa", "manohar international", "zuari", "mandovi", "mhadei", "konkani",
+    "sawant", "heraldo", "chinchinim", "assolna", "velim", "cuncolim",
+    "navelim", "orlim", "betul", "verna", "varca", "betalbatim", "nuvem",
+    "parra"
+]
+
 def is_relevant(title: str, summary: str = "") -> bool:
     text = f"{title} {summary}".lower()
     if any(term in text for term in EXCLUDE_KEYWORDS):
+        return False
+    if not any(term in text for term in GOA_TERMS):
         return False
     return any(term in text for term in KEYWORDS)
 

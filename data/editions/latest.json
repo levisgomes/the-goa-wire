@@ -2,66 +2,6 @@
   "date": "2026-12-24",
   "articles": [
     {
-      "id": "9d21f98d2e237d06",
-      "title": "UMNO rejects Malaysian king’s call for its ministers to stay in Anwar’s cabinet",
-      "source": "Goa Chronicle",
-      "published": "2026-12-24T17:55:06+00:00",
-      "category": "Politics",
-      "summary": "Key Takeaways UMNO formally rejected King Sultan Ibrahim’s request for its ministers to remain in the federal cabinet, citing Malaysia’s constitution. The Barisan Nasional coalition’s withdrawal from Anwar’s government has plunged one of Southeast Asia’s best-performing economies into political uncertainty. Prime Minister Anwar Ibrahim insists he has enough parliamentary support to govern without BN until […]",
-      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
-      "url": "https://goachronicle.com/umno-rejects-malaysian-kings-call-for-its-ministers-to-stay-in-anwars-cabinet/"
-    },
-    {
-      "id": "824dfaa109853959",
-      "title": "Rekha Gupta unveils 15-ft bronze statue of Vajpayee in Azadpur, roundabout renamed Atal Chowk",
-      "source": "Goa Chronicle",
-      "published": "2026-12-24T17:54:22+00:00",
-      "category": "Politics",
-      "summary": "Key Takeaways Rekha Gupta unveiled a 15-ft bronze statue of former PM Atal Bihari Vajpayee in Azadpur, New Delhi, on the eve of his birth anniversary. The Azadpur roundabout was officially renamed Atal Chowk to honor Vajpayee’s enduring legacy and contributions to Delhi. Delhi BJP president Harsh Malhotra joined the Chief Minister to inaugurate an […]",
-      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
-      "url": "https://goachronicle.com/rekha-gupta-unveils-15-ft-bronze-statue-of-vajpayee-in-azadpur-roundabout-renamed-atal-chowk/"
-    },
-    {
-      "id": "a7cd2cdbcbeab8dd",
-      "title": "China seeks stronger military ties with Saudi Arabia as Prince Khalid visits Beijing",
-      "source": "Goa Chronicle",
-      "published": "2026-12-24T17:53:58+00:00",
-      "category": "General",
-      "summary": "Key Takeaways Dong Jun and Prince Khalid bin Salman met in Beijing to discuss strengthening bilateral military ties between China and Saudi Arabia. China pledged to play a constructive role in restoring peace and stability across the Middle East. The visit coincides with escalating Houthi attacks on Saudi Arabia, including strikes targeting energy infrastructure. Vice […]",
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://goachronicle.com/china-seeks-stronger-military-ties-with-saudi-arabia-as-prince-khalid-visits-beijing/"
-    },
-    {
-      "id": "3614f3f25c86392d",
-      "title": "Six policemen injured as mob attacks team serving notice in Arunachal’s Siang district",
-      "source": "Goa Chronicle",
-      "published": "2026-12-24T17:53:43+00:00",
-      "category": "Crime",
-      "summary": "Key Takeaways Six police personnel were injured after a mob attacked a team attempting to serve a notice in Arunachal Pradesh’s Siang district. The notice was being served on Tapang Jerang, the main accused in an alleged assault on CAPF personnel at Ugeng on October 3. The injured officers suffered fractures and wounds requiring stitches, […]",
-      "image": "https://images.unsplash.com/photo-1453873531674-2151bcd01707?w=900",
-      "url": "https://goachronicle.com/six-policemen-injured-as-mob-attacks-team-serving-notice-in-arunachals-siang-district/"
-    },
-    {
-      "id": "5e45dca59818bcd3",
-      "title": "Himachal Cabinet clears over 2,000 posts, Rs 10 lakh family health cover and construction freeze in Shimla’s green and core areas",
-      "source": "Goa Chronicle",
-      "published": "2026-12-24T17:53:37+00:00",
-      "category": "Environment",
-      "summary": "Key Takeaways The Himachal Pradesh Cabinet approved filling over 2,000 vacant posts across health, education, and other departments. The Mukhya Mantri Sukh Swasthya Bima Yojana will offer cashless health coverage of up to Rs 10 lakh per family annually, launching on January 1. A complete ban on new construction has been imposed in Shimla’s green […]",
-      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
-      "url": "https://goachronicle.com/himachal-cabinet-clears-over-2000-posts-rs-10-lakh-family-health-cover-and-construction-freeze-in-shimlas-green-and-core-areas/"
-    },
-    {
-      "id": "1bde740420665ebc",
-      "title": "Fernandes Calls for PM, Home Minister to Break Silence on Attacks on Christians",
-      "source": "O Heraldo",
-      "published": "2026-12-24T15:31:35+00:00",
-      "category": "Politics",
-      "summary": "Former Calangute MLA Agnelo Fernandes has criticised Prime Minister Narendra Modi and Union Home Minister Amit Shah over their alleged silence on attacks against Christians and disruptions to Christmas celebrations in various parts of the country. Fernandes stressed that every citizen should have the freedom to celebrate Christmas peacefully without fear, intimidation or harassment. He also urged Goa Chief Minister Dr Pramod Sawant to raise his voice against attacks on Christians and stand up for the protection of the community, which has been living peacefully alongside other communities in Goa. Fernandes emphasised that peace, harmony and m",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/YoutubeThumbnailDownload.com-wRLOZ1ASt0M-full-hd-1280Ã720.jpg",
-      "url": "https://www.heraldgoa.in/goa/fernandes-calls-for-pm-home-minister-to-break-silence-on-attacks-on-christians/500081/"
-    },
-    {
       "id": "3e49238b99f61adb",
       "title": "Goa Beaches Remain Busy Amid Social Media Campaign Targeting Tourism - Prudent Media Goa",
       "source": "Prudent Media",
@@ -192,6 +132,16 @@
       "url": "https://www.heraldgoa.in/goa/goa-police-direct-x-to-block-six-accounts-over-alleged-defamatory-content-on-tourism-industry/500021/"
     },
     {
+      "id": "edfab831dd7e44c3",
+      "title": "45 Workers Booked for Unlawful Assembly, Assault on Security Personnel at Zuarinagar",
+      "source": "O Heraldo",
+      "published": "2026-12-24T06:10:56+00:00",
+      "category": "Politics",
+      "summary": "Zuarinagar: Verna police have registered a case against five named persons and around 40 unidentified individuals, including unionised workers, for allegedly forming an unlawful assembly, damaging an access control system and assaulting security personnel at an office premises in Zuarinagar, Sancoale. According to the complaint filed by Anand Rajadhyaksha, a resident of Zuarinagar, the incident occurred on December 22, 2026, at around 10 am. The accused allegedly entered the office premises after forcibly damaging the turnstile access control system. They allegedly assaulted Head Security personnel Hombal Yadavendra and security staff Lakhi D",
+      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-113326.png",
+      "url": "https://www.heraldgoa.in/goa/45-workers-booked-for-unlawful-assembly-assault-on-security-personnel-at-zuarinagar/500018/"
+    },
+    {
       "id": "9ba5cfb169c0717c",
       "title": "Cardinal Ferrão urges Goans to keep Christ at centre of Christmas",
       "source": "The Goan",
@@ -212,26 +162,6 @@
       "url": "https://timesofindia.indiatimes.com/city/goa/bicholim-police-halt-mobile-tower-work-after-complaints/articleshow/136995150.cms"
     },
     {
-      "id": "56862a091f0cfa9b",
-      "title": "Set up temporary shelters for dogs by Jan 20: Bombay high court",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:24:00+00:00",
-      "category": "Crime",
-      "summary": "Summary unavailable: no article description was provided.",
-      "image": "https://static.toiimg.com/photo/msid-136995151,imgsize-381361.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/set-up-temporary-shelters-for-dogs-by-jan-20-bombay-high-court/articleshow/136995153.cms"
-    },
-    {
-      "id": "865d0b01eb7cba99",
-      "title": "Want to develop Sanquelim govt college into model higher edu institute of state: CM",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:23:00+00:00",
-      "category": "Education",
-      "summary": "Summary unavailable: no article description was provided.",
-      "image": "https://static.toiimg.com/photo/msid-136995039,imgsize-680090.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/want-to-develop-sanquelim-govt-college-into-model-higher-edu-institute-of-state-cm/articleshow/136995119.cms"
-    },
-    {
       "id": "e9dec5a48616c550",
       "title": "Sanquelim gets Goa’s 8th astronomy centre",
       "source": "Times of India - Goa",
@@ -240,6 +170,26 @@
       "summary": "Summary unavailable: no article description was provided.",
       "image": "https://static.toiimg.com/photo/msid-136995122,imgsize-35085.cms",
       "url": "https://timesofindia.indiatimes.com/city/goa/sanquelim-gets-goas-8th-astronomy-centre/articleshow/136995124.cms"
+    },
+    {
+      "id": "35ff4402ebeab4a8",
+      "title": "Goa, Portugal launch digital exchange of centuries-old archival records",
+      "source": "Times of India - Goa",
+      "published": "2026-12-24T00:23:00+00:00",
+      "category": "General",
+      "summary": "Summary unavailable: no article description was provided.",
+      "image": "https://static.toiimg.com/photo/msid-136995137,imgsize-260262.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/goa-portugal-launch-digital-exchange-of-centuries-old-archival-records/articleshow/136995138.cms"
+    },
+    {
+      "id": "be6fbf5db692620f",
+      "title": "Bhadel sculpture removal sparks row at Margao",
+      "source": "Times of India - Goa",
+      "published": "2026-12-24T00:23:00+00:00",
+      "category": "General",
+      "summary": "Summary unavailable: no article description was provided.",
+      "image": "https://static.toiimg.com/photo/msid-136995129,imgsize-203018.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/bhadel-sculpture-removal-sparks-row-at-margao/articleshow/136995131.cms"
     },
     {
       "id": "b38bd5afa2970f33",
@@ -282,16 +232,6 @@
       "url": "https://digitalgoa.com/karnataka-man-arrested-for-duping-62-year-old-raia-woman-of-rs-14-29-lakh-in-online-job-fraud/"
     },
     {
-      "id": "8c008fa17b20091a",
-      "title": "Modi slams Cong over absence of women ministers in Karnataka - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "2026-12-20T18:37:00+00:00",
-      "category": "Politics",
-      "summary": "Modi slams Cong over absence of women ministers in Karnataka The Navhind Times",
-      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
-      "url": "https://navhindtimes.in/national-news/modi-slams-cong-over-absence-of-women-ministers-in-karnataka/"
-    },
-    {
       "id": "e68a879c42161102",
       "title": "Salcete’s silent salt pans - The Navhind Times",
       "source": "The Navhind Times",
@@ -330,6 +270,16 @@
       "summary": "‘Language that has many scripts, like Konkani, is truly rich’ The Navhind Times",
       "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900",
       "url": "https://navhindtimes.in/goanews/language-that-has-many-scripts-like-konkani-is-truly-rich/"
+    },
+    {
+      "id": "e4e5bfac09cfaf5d",
+      "title": "Goa gets Lucky - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "2026-12-18T20:14:32+00:00",
+      "category": "General",
+      "summary": "Goa gets Lucky The Navhind Times",
+      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+      "url": "https://navhindtimes.in/zest/goa-gets-lucky/"
     }
   ]
 }
