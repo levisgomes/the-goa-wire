@@ -1,169 +1,147 @@
-import calendar
-import datetime
-import hashlib
-import json
-import os
-import re
+import calendar, datetime, hashlib, json, os, re
 from pathlib import Path
 from urllib.parse import quote_plus, urljoin
 from bs4 import BeautifulSoup
-import feedparser
-import requests
+import feedparser, requests
 
 def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
-    host = "https://news." + "google.com"
-    return f"{host}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
+    return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
-FEEDS = [
-    {"name": "O Heraldo", "url": gnews_rss("site:heraldgoa.in -site:epaper.heraldgoa.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "The Goan", "url": gnews_rss("site:thegoan.net Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "Gomantak Times", "url": gnews_rss("site:gomantaktimes.com Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "Goa Chronicle", "url": "https://goachronicle." + "com" + "/feed/", "default_cat": "Goa News"},
-    {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
+RSS_FEEDS = [
+    {"name": "Times of India - Goa", "url": "https://timesofindia." + "https://indiatimes.com", "default_cat": "Goa News"},
+    {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
+    {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in/feed/", "default_cat": "Goa News"},
     {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
 ]
 
+DIRECT_SITES = [
+    {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
+    {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "https://gomantaktimes.com", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
+]
+
 CATEGORY_THUMBS = {
-    "Top Stories": "/images/thumbs/top-stories.jpg",
-    "Goa News": "/images/thumbs/goa-news.jpg",
-    "Environment & Heritage": "/images/thumbs/heritage.jpg",
-    "Diaspora": "/images/thumbs/diaspora.jpg",
+    "Top Stories": "/images/thumbs/top-stories.jpg", "Goa News": "/images/thumbs/goa-news.jpg",
+    "Environment & Heritage": "/images/thumbs/heritage.jpg", "Diaspora": "/images/thumbs/diaspora.jpg",
     "Culture & Sports": "/images/thumbs/culture.jpg",
 }
 
 KEYWORDS = [
-    "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa",
-    "vasco", "ponda", "calangute", "candolim", "anjuna", "baga", "colva",
-    "bicholim", "quepem", "canacona", "aldona", "saligao", "verna",
-    "siolim", "porvorim", "fatorda", "curchorem", "sanquelim", "pernem",
-    "mopa", "dabolim", "konkani", "mandovi", "zuari", "tiatr", "shigmo",
-    "sao joao", "fc goa", "churchill brothers", "dempos", "salgaocar",
-    "feni", "goan association", "goan convention", "goan diaspora"
+    "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa", "vasco", "ponda",
+    "calangute", "candolim", "anjuna", "baga", "colva", "bicholim", "quepem", "canacona",
+    "aldona", "saligao", "verna", "siolim", "porvorim", "fatorda", "curchorem", "sanquelim",
+    "pernem", "mopa", "dabolim", "konkani", "mandovi", "zuari", "tiatr", "shigmo",
+    "sao joao", "fc goa", "churchill brothers", "dempos", "salgaocar", "feni",
+    "goan association", "goan convention", "goan diaspora"
 ]
 
 EXCLUDE_KEYWORDS = [
-    "epaper", "e-paper", "page_", "horoscope", "zodiac", "tarot",
-    "astrology", "easy recipes", "lesser-known dish recipes",
-    "stock market", "sensex", "nifty", "bigg boss",
-    "bollywood box office", "crossword", "sudoku"
+    "epaper", "e-paper", "page_", "horoscope", "zodiac", "tarot", "astrology",
+    "easy recipes", "lesser-known dish recipes", "stock market", "sensex",
+    "nifty", "bigg boss", "bollywood box office", "crossword", "sudoku"
 ]
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"}
 DATA_DIR = Path("data/editions")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-
 def clean_html(raw_html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
 
 def is_recent(entry, max_days: int = 5) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
-    if not parsed:
-        return True
+    if not parsed: return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
     return (datetime.datetime.now(datetime.timezone.utc) - pub_dt).days <= max_days
 
 def is_relevant(title: str, summary: str) -> bool:
     blob = f"{title} {summary}".lower()
-    if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS):
-        return False
+    if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS): return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
 
-def extract_thumbnail(entry, article_url: str, category: str) -> str:
-    """Uses direct RSS enclosure/media or og:image if available; otherwise falls back to Goa category photo."""
-    for media in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []):
-        u = media.get("url") or media.get("href") or ""
-        if u.startswith("http"):
-            return u
-    if "news." + "google.com" not in article_url:
-        try:
-            resp = requests.get(article_url, headers=HEADERS, timeout=8, allow_redirects=True)
-            if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
-                soup = BeautifulSoup(resp.text[:50000], "html.parser")
-                for prop in ("og:image", "twitter:image"):
-                    tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-                    if tag and tag.get("content"):
-                        img_url = urljoin(resp.url, tag["content"].strip())
-                        if img_url.startswith("http"):
-                            return img_url
-        except Exception:
-            pass
-    return CATEGORY_THUMBS.get(category, "/images/thumbs/goa-news.jpg")
+def fetch_article_meta(article_url: str) -> tuple[str, str]:
+    if "news." + "google.com" in article_url: return "", ""
+    try:
+        resp = requests.get(article_url, headers=HEADERS, timeout=10, allow_redirects=True)
+        if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
+            soup = BeautifulSoup(resp.text[:70000], "html.parser")
+            img_url, desc = "", ""
+            for prop in ("og:image", "twitter:image"):
+                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                if tag and tag.get("content"):
+                    cand = urljoin(resp.url, tag["content"].strip())
+                    if cand.startswith("http") and "logo" not in cand.lower():
+                        img_url = cand; break
+            for prop in ("og:description", "description"):
+                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                if tag and tag.get("content"):
+                    desc = clean_html(tag["content"]); break
+            return img_url, desc
+    except Exception: pass
+    return "", ""
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     fallback = (raw_summary[:260].rsplit(" ", 1)[0] + "...") if len(raw_summary) > 260 else raw_summary
-    if not api_key:
-        return "Goa News", fallback or "Click through to read the full report from the original publisher."
-    prompt = (
-        "You are an editor for 'The Goa Wire'. First decide if this story is genuinely about Goa or the Goan diaspora. "
-        "If it is NOT relevant to Goa or Goans, return ONLY: {\"relevant\": false}. "
-        "Otherwise return ONLY valid JSON with keys 'relevant' (true), 'category' (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), "
-        "and 'summary' (a neutral 2-sentence summary without copying verbatim).\n"
-        f"Headline: {title}\nSnippet: {raw_summary}"
-    )
-    endpoint = "https://generativelanguage." + "googleapis.com" + f"/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    if not api_key: return "Goa News", fallback or "Click through to read the full report."
+    prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {raw_summary}'
+    endpoint = "https://generativelanguage." + f"https://googleapis.com{api_key}"
     try:
         resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
-        text = re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip()
-        parsed = json.loads(text)
-        if parsed.get("relevant") is False:
-            return "IRRELEVANT", ""
+        parsed = json.loads(re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
+        if parsed.get("relevant") is False: return "IRRELEVANT", ""
         return parsed.get("category", "Goa News"), parsed.get("summary", fallback)
-    except Exception:
-        return "Goa News", fallback
+    except Exception: return "Goa News", fallback
+
+def scrape_direct_site(site_cfg: dict) -> list[dict]:
+    items = []
+    try:
+        soup = BeautifulSoup(requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text, "html.parser")
+        seen = set()
+        for a in soup.find_all("a", href=True):
+            href = urljoin(site_cfg["url"], a["href"].strip())
+            title = clean_html(a.get_text())
+            if site_cfg["domain"] not in href or href in seen or len(title) < 35 or "epaper" in href.lower() or any(s in href.lower() for s in ["/tag/", "/author/", "/category/", "/page/"]): continue
+            seen.add(href); items.append({"title": title, "url": href})
+            if len(items) >= 12: break
+    except Exception as e: print(f"Warning: {site_cfg['name']}: {e}")
+    return items
 
 def main():
-    today = datetime.date.today().isoformat()
-    seen_titles, articles = set(), []
-
-    for feed_cfg in FEEDS:
-        try:
-            feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
-        except Exception as e:
-            print(f"Warning: could not fetch {feed_cfg['name']}: {e}")
-            continue
-
-        added_for_source = 0
-        for entry in feed.entries[:25]:
-            if added_for_source >= 6:
-                break
-            title = clean_html(entry.get("title", ""))
-            link = entry.get("link", "").strip()
-            raw_summary = clean_html(entry.get("summary", "") or entry.get("description", ""))
-            if not title or not link or not is_recent(entry) or not is_relevant(title, raw_summary):
-                continue
-
-            norm_key = re.sub(r"\W+", "", title.lower())[:60]
-            if norm_key in seen_titles:
-                continue
-            seen_titles.add(norm_key)
-
-            category, summary = summarize_with_gemini(title, raw_summary)
-            if category == "IRRELEVANT":
-                continue
-            if category == "Goa News" and feed_cfg["default_cat"] != "Goa News":
-                category = feed_cfg["default_cat"]
-
-            image_url = extract_thumbnail(entry, link, category)
-
-            articles.append({
-                "id": hashlib.sha1(link.encode()).hexdigest()[:12],
-                "title": title,
-                "source": entry.get("source", {}).get("title") or feed_cfg["name"],
-                "published": entry.get("published", today),
-                "category": category,
-                "summary": summary,
-                "image": image_url,
-                "url": link,
-            })
-            added_for_source += 1
-
+    today, seen_titles, articles = datetime.date.today().isoformat(), set(), []
+    for site_cfg in DIRECT_SITES:
+        added = 0
+        for raw in scrape_direct_site(site_cfg):
+            if added >= 5: break
+            nk = re.sub(r"\W+", "", raw["title"].lower())[:60]
+            if nk in seen_titles: continue
+            img_url, page_desc = fetch_article_meta(raw["url"])
+            if not is_relevant(raw["title"], page_desc): continue
+            seen_titles.add(nk)
+            cat, summ = summarize_with_gemini(raw["title"], page_desc or raw["title"])
+            if cat == "IRRELEVANT": continue
+            articles.append({"id": hashlib.sha1(raw["url"].encode()).hexdigest()[:12], "title": raw["title"], "source": site_cfg["name"], "published": today, "category": cat, "summary": summ, "image": img_url or CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"), "url": raw["url"]})
+            added += 1
+    for feed_cfg in RSS_FEEDS:
+        try: feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
+        except Exception: continue
+        added = 0
+        for entry in feed.entries[:20]:
+            if added >= 5: break
+            title, link = clean_html(entry.get("title", "")), entry.get("link", "").strip()
+            raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
+            if not title or not link or not is_recent(entry) or not is_relevant(title, raw_sum): continue
+            nk = re.sub(r"\W+", "", title.lower())[:60]
+            if nk in seen_titles: continue
+            seen_titles.add(nk)
+            rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
+            og_img, og_desc = fetch_article_meta(link)
+            cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
+            if cat == "IRRELEVANT": continue
+            if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
+            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"), "url": link})
+            added += 1
     edition = {"date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(articles), "articles": articles}
-    out_file = DATA_DIR / f"{today}.json"
-    out_file.write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    (DATA_DIR / "latest.json").write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(articles)} stories with thumbnails to {out_file}")
+    for fn in (f"{today}.json", "latest.json"): (DATA_DIR / fn).write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {len(articles)} stories ({sum(1 for a in articles if a['image'].startswith('http'))} with real story photos)")
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()
