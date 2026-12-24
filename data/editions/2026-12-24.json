@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:09:49.988802+00:00",
-  "count": 15,
+  "generated_at": "2026-12-24T12:20:02.032675+00:00",
+  "count": 8,
   "articles": [
     {
       "id": "5f0b27176458",
@@ -9,7 +9,7 @@
       "source": "O Heraldo",
       "published": "2026-12-24",
       "category": "Goa News",
-      "summary": "Bicholim: A new water storage tank with a capacity of 20 lakh litres will be constructed at Lamgaon-Pajwada in Bicholim at an estimated cost of Rs 2.07 crore.",
+      "summary": "",
       "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-155349.png",
       "url": "https://www.heraldgoa.in/goa/bicholim-to-get-20-lakh-litre-water-tank-at-lamgaon-pajwada-for-rs-2-07-crore/500043/"
     },
@@ -19,7 +19,7 @@
       "source": "O Heraldo",
       "published": "2026-12-24",
       "category": "Goa News",
-      "summary": "Panaji: A 44-year-old resident of Taleigao, identified as Mony Chen, has alleged that he was assaulted, verbally abused and forcibly disrobed by four men near",
+      "summary": "",
       "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-150941.png",
       "url": "https://www.heraldgoa.in/goa/taleigao-resident-alleges-assault-and-forced-disrobing-near-panaji-ktc-bus-stand/500033/"
     },
@@ -29,7 +29,7 @@
       "source": "O Heraldo",
       "published": "2026-12-24",
       "category": "Goa News",
-      "summary": "Panaji: The United Goans Democratic Party (UGDP) has announced its plans to contest all 40 seats in the upcoming Goa Assembly elections.",
+      "summary": "",
       "image": "https://www.heraldgoa.in/wp-content/uploads/2025/09/herald-goa-Social-Banner-1.jpg",
       "url": "https://www.heraldgoa.in/goa/ugdp-to-contest-all-40-goa-assembly-seats-mickey-pacheco-takes-dig-at-congress/500030/"
     },
@@ -39,7 +39,7 @@
       "source": "O Heraldo",
       "published": "2026-12-24",
       "category": "Goa News",
-      "summary": "Panaji: Dattaprasad Naik has stated that he and Sheetal Naik will extend their support to whoever is selected by the Congress party as its candidate for the",
+      "summary": "",
       "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-134813.png",
       "url": "https://www.heraldgoa.in/goa/dattaprasad-naik-sheetal-naik-to-support-congress-candidate-in-taleigao/500027/"
     },
@@ -49,19 +49,9 @@
       "source": "O Heraldo",
       "published": "2026-12-24",
       "category": "Goa News",
-      "summary": "Panaji: Goa Police have directed social media platform X, formerly known as Twitter, to block six accounts allegedly circulating defamatory and misleading",
+      "summary": "",
       "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-115201.png",
       "url": "https://www.heraldgoa.in/goa/goa-police-direct-x-to-block-six-accounts-over-alleged-defamatory-content-on-tourism-industry/500021/"
-    },
-    {
-      "id": "010af1a72bf5",
-      "title": "Cong-GFP alliance hangs in balance over seat-sharing",
-      "source": "The Goan",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "Girish reaches out to Vijai as differences over Siolim and Saligao persist",
-      "image": "https://static.prudentmedia.in/thegoan/uploads/news/159179_ALLIANCE.jpg",
-      "url": "https://www.thegoan.net/goa-news/conggfp-alliance-hangs-in-balance-over-seatsharing/159179.html"
     },
     {
       "id": "e4057ec49f13",
@@ -92,66 +82,6 @@
       "summary": "",
       "image": "https://static.prudentmedia.in/thegoan/uploads/news/159185_cardinal-ferrao.jpg",
       "url": "https://www.thegoan.net/goa-news/cardinal-ferrão-urges-goans-to-keep-christ-at-centre-of-christmas/159185.html"
-    },
-    {
-      "id": "fd3850aa4a17",
-      "title": "Adv Kadam named working president of 28th Goa Yuva Mahotsav",
-      "source": "The Goan",
-      "published": "2026-12-24",
-      "category": "Goa News",
-      "summary": "",
-      "image": "https://static.prudentmedia.in/thegoan/uploads/news/159111_Adv-Kadam.jpg",
-      "url": "https://www.thegoan.net/goa-inshorts/adv-kadam-named-working-president-of-28th-goa-yuva-mahotsav/159111.html"
-    },
-    {
-      "id": "a979f98921b5",
-      "title": "Milk prices up, Goa Dairy retailers fear losing customers to rival brands - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "Sun, 20 Dec 2026 19:32:07 GMT",
-      "category": "Goa News",
-      "summary": "",
-      "image": "/images/thumbs/navhind-times.jpg",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNY2FFVC1hemNyWHNfSE1id0o5Rk1weVdncHpuXy1yNy01SEFrc2JxSmpJb2NFVklPbjRDbjRfT2RhQ3NzZ1BCLXBEMTVyOTlHcGR6Ym5oV1ItcGgzbDNiYzR3NWN0Q2VmWi1zUGlWMWc0ZjctcFlZUm1IU04yNEtSLWM2Ti1qSHFrazJyYi1nU3VIbG1LTFNFb0xMU2FZTnBwNDR3eWdMTlQ?oc=5"
-    },
-    {
-      "id": "0f88ad5b3514",
-      "title": "Goa in driver seat against Karnataka - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "Sun, 20 Dec 2026 18:59:39 GMT",
-      "category": "Goa News",
-      "summary": "",
-      "image": "/images/thumbs/navhind-times.jpg",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Jek1iSVBtNFlvMXNha1M2NHVGN1ZrY0h5NF9oY01zSVR4MGdHeGQ5OWloNFFLY0NESklXS3RSTFZjbWo1SHFoR3FQb1FaT3RneWp6ek9qeWJmZnkzNnNTVm95ZGFiS0FGQWVJTnZuODc4MU5OX3FZ?oc=5"
-    },
-    {
-      "id": "9cf2fb78fba3",
-      "title": "Writers, social scientists must study AI’s social impact, says Goa University VC - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "Sun, 20 Dec 2026 19:31:42 GMT",
-      "category": "Goa News",
-      "summary": "",
-      "image": "/images/thumbs/navhind-times.jpg",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMzFxb2xYRExFZkUtWGk5OWxJUERUcXBkTW85UWlScEw1a3VtS2owMVloYVhHcHhib2Vvb1ZMNFdmdWVKSTFxRkw5Ukl6R1o4cXR5Zi15cFpGN3YxVXNWVVE1QUZVMWtOR3dqWDRGWXhIaVo1c243SFlfMGpFTHBMc2l0R2R6MVVrM0s2T21lMmVSSTJPYXpaMFdIT2p5eUNKS0dwYVFQZi1uTUtsZHhV?oc=5"
-    },
-    {
-      "id": "c199fe66298d",
-      "title": "DGP calls for discipline in Goa police force - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "Sun, 20 Dec 2026 19:15:03 GMT",
-      "category": "Goa News",
-      "summary": "",
-      "image": "/images/thumbs/navhind-times.jpg",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMUhxQmh4T0luQndQRGFHTUc4bFFvb2UxRlUtVkxDeHFZcExoTVFFSVhzSUpxN1Iwb2ItZ19vVUVVVDFoX1NhQ0Z2NDdFTFBvTDllRUs1NHRjdzVZdUtpMlBmdXNGbDJLNVY2cEZfNVJ0QTlOYmhYSkdUT2FBLUx1LWRYVQ?oc=5"
-    },
-    {
-      "id": "50b8169201d3",
-      "title": "Goa’s first Christmas in 630 CE - navhindtimes.in",
-      "source": "navhindtimes.in",
-      "published": "Sun, 20 Dec 2026 18:30:39 GMT",
-      "category": "Goa News",
-      "summary": "",
-      "image": "/images/thumbs/navhind-times.jpg",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6elFubEhrUzRrWjVPRjh5Z1BoZTA0SXpvWjViTTZXRjJYNGE4bk1UeWdHTXNVb1ZiS0p3d3Zrd2tWVXBteEhnc0d3Y09kQ2FRVWM1Rl9obUtYY1pybnNnUGdXTVRRcVl3dUg4LXBLMlU?oc=5"
     }
   ]
 }

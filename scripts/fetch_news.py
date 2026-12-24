@@ -14,7 +14,7 @@ RSS_FEEDS = [
 ]
 
 DIRECT_SITES = [
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news-sitemap.xml", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
 ]
@@ -99,6 +99,9 @@ def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
                 m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html_chunk)
                 if m:
                     pub_raw = m.group(1)
+            og_t = soup.find("meta", attrs={"property": "og:title"})
+            if og_t and og_t.get("content"):
+                desc = f"{clean_html(og_t['content'])} — {desc}".strip(" —")
             return img_url, desc, is_fresh_iso(pub_raw, max_days=3)
     except Exception: pass
     return "", "", False
@@ -122,8 +125,17 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
 def scrape_direct_site(site_cfg: dict) -> list[dict]:
     items = []
     try:
-        soup = BeautifulSoup(requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text, "html.parser")
+        raw_text = requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text
         seen = set()
+        if site_cfg["url"].endswith(".xml"):
+            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", raw_text):
+                if site_cfg["domain"] in loc and loc not in seen and "epaper" not in loc.lower():
+                    seen.add(loc)
+                    slug_title = loc.rstrip("/").split("/")[-1].replace("-", " ").title()
+                    items.append({"title": slug_title, "url": loc})
+                    if len(items) >= 12: break
+            return items
+        soup = BeautifulSoup(raw_text, "html.parser")
         for a in soup.find_all("a", href=True):
             href = urljoin(site_cfg["url"], a["href"].strip())
             title = clean_html(a.get_text())
@@ -134,13 +146,23 @@ def scrape_direct_site(site_cfg: dict) -> list[dict]:
     return items
 
 def main():
-    today, seen_titles, articles = datetime.date.today().isoformat(), set(), []
+    today, seen_titles, seen_urls, articles = datetime.date.today().isoformat(), set(), set(), []
+    for past_file in sorted(DATA_DIR.glob("20??-??-??.json"), reverse=True)[:4]:
+        if past_file.stem == today:
+            continue
+        try:
+            past_data = json.loads(past_file.read_text(encoding="utf-8"))
+            for old_a in past_data.get("articles", []):
+                seen_urls.add(old_a.get("url", ""))
+                seen_titles.add(re.sub(r"\W+", "", old_a.get("title", "").lower())[:60])
+        except Exception:
+            pass
     for site_cfg in DIRECT_SITES:
         added = 0
         for raw in scrape_direct_site(site_cfg):
             if added >= 5: break
             nk = re.sub(r"\W+", "", raw["title"].lower())[:60]
-            if nk in seen_titles: continue
+            if nk in seen_titles or raw["url"] in seen_urls: continue
             img_url, page_desc, is_fresh = fetch_article_meta(raw["url"])
             if not is_fresh or not is_relevant(raw["title"], page_desc): continue
             seen_titles.add(nk)
@@ -158,7 +180,7 @@ def main():
             raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
             if not title or not link or not is_recent(entry) or not is_relevant(title, raw_sum): continue
             nk = re.sub(r"\W+", "", title.lower())[:60]
-            if nk in seen_titles: continue
+            if nk in seen_titles or raw["url"] in seen_urls: continue
             seen_titles.add(nk)
             rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
             og_img, og_desc, _ = fetch_article_meta(link)
