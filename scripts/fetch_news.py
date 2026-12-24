@@ -14,7 +14,7 @@ RSS_FEEDS = [
 ]
 
 DIRECT_SITES = [
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news-sitemap.xml", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/feed", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
 ]
@@ -46,7 +46,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_html(raw_html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or "")).strip()
 
-def is_recent(entry, max_days: int = 3) -> bool:
+def is_recent(entry, max_days: int = 5) -> bool:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed: return True
     pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
@@ -127,14 +127,16 @@ def scrape_direct_site(site_cfg: dict) -> list[dict]:
     try:
         raw_text = requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text
         seen = set()
-        if site_cfg["url"].endswith(".xml"):
-            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", raw_text):
-                if site_cfg["domain"] in loc and loc not in seen and "epaper" not in loc.lower():
+        if site_cfg["url"].endswith((".xml", "/feed")):
+            parsed_feed = feedparser.parse(raw_text)
+            for entry in parsed_feed.entries[:15]:
+                loc = entry.get("link", "").strip()
+                t = clean_html(entry.get("title", ""))
+                if loc and t and loc not in seen and "epaper" not in loc.lower():
                     seen.add(loc)
-                    slug_title = loc.rstrip("/").split("/")[-1].replace("-", " ").title()
-                    items.append({"title": slug_title, "url": loc})
-                    if len(items) >= 12: break
-            return items
+                    items.append({"title": t, "url": loc})
+            if items:
+                return items
         soup = BeautifulSoup(raw_text, "html.parser")
         for a in soup.find_all("a", href=True):
             href = urljoin(site_cfg["url"], a["href"].strip())
