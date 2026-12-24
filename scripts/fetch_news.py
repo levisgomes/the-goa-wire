@@ -8,7 +8,7 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 RSS_FEEDS = [
-    {"name": "Times of India - Goa", "url": "https://timesofindia." + "https://indiatimes.com", "default_cat": "Goa News"},
+    {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
     {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in/feed/", "default_cat": "Goa News"},
     {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
@@ -17,7 +17,7 @@ RSS_FEEDS = [
 DIRECT_SITES = [
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
-    {"name": "Gomantak Times", "url": "https://www." + "https://gomantaktimes.com", "domain": "https://gomantaktimes.com", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com", "domain": "https://gomantaktimes.com", "default_cat": "Goa News"},
 ]
 
 CATEGORY_THUMBS = {
@@ -84,7 +84,7 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     fallback = (raw_summary[:260].rsplit(" ", 1)[0] + "...") if len(raw_summary) > 260 else raw_summary
     if not api_key: return "Goa News", fallback or "Click through to read the full report."
     prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {raw_summary}'
-    endpoint = "https://generativelanguage." + f"https://googleapis.com{api_key}"
+    endpoint = "https://generativelanguage." + "googleapis.com{api_key}"
     try:
         resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
         parsed = json.loads(re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
