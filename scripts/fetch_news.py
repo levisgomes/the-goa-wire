@@ -183,7 +183,7 @@ def main():
             raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
             if not title or not link or not is_recent(entry) or not is_relevant(title, raw_sum): continue
             nk = re.sub(r"\W+", "", title.lower())[:60]
-            if nk in seen_titles or raw["url"] in seen_urls: continue
+            if nk in seen_titles or link in seen_urls: continue
             seen_titles.add(nk)
             rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
             og_img, og_desc, _ = fetch_article_meta(link)
