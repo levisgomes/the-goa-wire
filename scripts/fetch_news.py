@@ -17,7 +17,7 @@ RSS_FEEDS = [
 DIRECT_SITES = [
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
-    {"name": "Gomantak Times", "url": "https://www." + "https://gomantaktimes.com", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "https://gomantaktimes.com", "domain": "https://gomantaktimes.com", "default_cat": "Goa News"},
 ]
 
 CATEGORY_THUMBS = {
