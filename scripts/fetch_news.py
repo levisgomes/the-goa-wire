@@ -80,9 +80,12 @@ def fetch_article_meta(article_url: str) -> tuple[str, str]:
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    fallback = (raw_summary[:260].rsplit(" ", 1)[0] + "...") if len(raw_summary) > 260 else raw_summary
-    if not api_key: return "Goa News", fallback or "Click through to read the full report."
-    prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {raw_summary}'
+    clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
+    is_dup = re.sub(r"\W+", "", raw_summary.lower()).startswith(re.sub(r"\W+", "", clean_title.lower())[:35])
+    usable_snippet = "" if is_dup else raw_summary
+    fallback = (usable_snippet[:260].rsplit(" ", 1)[0] + "...") if len(usable_snippet) > 260 else usable_snippet
+    if not api_key: return "Goa News", fallback
+    prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {usable_snippet or 'No snippet provided; summarize context briefly from the headline.'}'
     endpoint = "https://generativelanguage." + "googleapis.com{api_key}"
     try:
         resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
@@ -137,7 +140,7 @@ def main():
             cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
             if cat == "IRRELEVANT": continue
             if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
-            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"), "url": link})
+            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": link})
             added += 1
     edition = {"date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(articles), "articles": articles}
     for fn in (f"{today}.json", "latest.json"): (DATA_DIR / fn).write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
