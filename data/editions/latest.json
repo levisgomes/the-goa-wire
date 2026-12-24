@@ -157,7 +157,7 @@
       "source": "Times of India - Goa",
       "published": "2026-12-24T00:24:00+00:00",
       "category": "Crime",
-      "summary": "Summary unavailable: no article description was provided.",
+      "summary": "",
       "image": "https://static.toiimg.com/photo/msid-136995149,imgsize-168543.cms",
       "url": "https://timesofindia.indiatimes.com/city/goa/bicholim-police-halt-mobile-tower-work-after-complaints/articleshow/136995150.cms"
     },
@@ -167,7 +167,7 @@
       "source": "Times of India - Goa",
       "published": "2026-12-24T00:23:00+00:00",
       "category": "General",
-      "summary": "Summary unavailable: no article description was provided.",
+      "summary": "",
       "image": "https://static.toiimg.com/photo/msid-136995122,imgsize-35085.cms",
       "url": "https://timesofindia.indiatimes.com/city/goa/sanquelim-gets-goas-8th-astronomy-centre/articleshow/136995124.cms"
     },
@@ -177,7 +177,7 @@
       "source": "Times of India - Goa",
       "published": "2026-12-24T00:23:00+00:00",
       "category": "General",
-      "summary": "Summary unavailable: no article description was provided.",
+      "summary": "",
       "image": "https://static.toiimg.com/photo/msid-136995137,imgsize-260262.cms",
       "url": "https://timesofindia.indiatimes.com/city/goa/goa-portugal-launch-digital-exchange-of-centuries-old-archival-records/articleshow/136995138.cms"
     },
@@ -187,7 +187,7 @@
       "source": "Times of India - Goa",
       "published": "2026-12-24T00:23:00+00:00",
       "category": "General",
-      "summary": "Summary unavailable: no article description was provided.",
+      "summary": "",
       "image": "https://static.toiimg.com/photo/msid-136995129,imgsize-203018.cms",
       "url": "https://timesofindia.indiatimes.com/city/goa/bhadel-sculpture-removal-sparks-row-at-margao/articleshow/136995131.cms"
     },
@@ -252,16 +252,6 @@
       "url": "https://navhindtimes.in/opinion/goas-first-christmas-in-630-ce/"
     },
     {
-      "id": "0c512d31b0504151",
-      "title": "Goa News – Page 548 - navhindtimes.in",
-      "source": "The Navhind Times",
-      "published": "2026-12-20T02:22:40+00:00",
-      "category": "General",
-      "summary": "Goa News – Page 548 navhindtimes.in",
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://navhindtimes.in/category/goanews/page/548/"
-    },
-    {
       "id": "d935d585c58b60b6",
       "title": "‘Language that has many scripts, like Konkani, is truly rich’ - The Navhind Times",
       "source": "The Navhind Times",
@@ -280,6 +270,16 @@
       "summary": "Goa gets Lucky The Navhind Times",
       "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
       "url": "https://navhindtimes.in/zest/goa-gets-lucky/"
+    },
+    {
+      "id": "45accbdfe888d36b",
+      "title": "Unpacking Goa’s mixed histories - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "2026-12-18T20:13:56+00:00",
+      "category": "General",
+      "summary": "Unpacking Goa’s mixed histories The Navhind Times",
+      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+      "url": "https://navhindtimes.in/zest/unpacking-goas-mixed-histories/"
     }
   ]
 }

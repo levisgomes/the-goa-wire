@@ -340,7 +340,7 @@ def resolve_google_news_url(url: str) -> str:
     # The maintained decoder package is more resilient to Google's changing markup.
     try:
         from googlenewsdecoder import gnewsdecoder  # type: ignore
-        decoded = gnewsdecoder(url)
+        decoded = gnewsdecoder(url, interval=1)
         if isinstance(decoded, dict):
             candidate = decoded.get("decoded_url") or decoded.get("url")
             if candidate and "news.google.com" not in candidate:
@@ -415,12 +415,15 @@ def resolve_google_news_url(url: str) -> str:
 def summarize_with_gemini(title: str, source_text: str) -> str:
     """Generate a grounded short summary; fall back to publisher text if needed."""
     source_text = clean_html(source_text)
-    fallback = source_text[:650].strip()
-    if not GEMINI_API_KEY:
-        return fallback or "Summary unavailable: no article description was provided."
+    # Strip redundant trailing "- Source Name" from Google News descriptions
+    cleaned_source = re.sub(r"\s+[-–|]\s+[^-–|]+$", "", source_text).strip()
+    cleaned_title = re.sub(r"\s+[-–|]\s+[^-–|]+$", "", title).strip()
+    if cleaned_source.lower() == cleaned_title.lower():
+        source_text = ""
 
-    if not source_text:
-        return "Summary unavailable: the publisher did not provide enough article text."
+    fallback = source_text[:650].strip()
+    if not GEMINI_API_KEY or not source_text:
+        return fallback
 
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -699,6 +702,8 @@ def process_source(
         if title_key in seen_titles or title_key in source_titles:
             continue
         if url_key in seen_urls or url_key in source_urls:
+            continue
+        if "/page/" in url_key or re.search(r"\bpage\s+\d+\b", title_key):
             continue
         if not is_relevant(title, candidate.get("summary", "")):
             continue
