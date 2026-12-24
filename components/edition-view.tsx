@@ -1,5 +1,5 @@
-import { InrConverter } from './inr-converter';
 'use client';
+import { InrConverter } from './inr-converter';
 
 import { useMemo, useState } from 'react';
 import type { Article, Edition } from '../lib/editions';
