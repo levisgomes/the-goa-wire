@@ -91,10 +91,10 @@ function StoryCard({ article, query, featured }: { article: Article; query: stri
   const category = article.category || 'Goa News';
   return <article className={`group rounded-2xl border border-[#e8e5dd] bg-white p-5 shadow-[0_2px_10px_rgba(24,51,45,.025)] transition hover:-translate-y-0.5 hover:border-[#d4ddcf] hover:shadow-[0_10px_30px_rgba(24,51,45,.07)] sm:p-6 ${featured ? 'md:p-7' : ''}`}>
     <div className="flex items-start gap-4 sm:gap-5">
-      <ArticleThumbnail image={article.image} category=<HighlightText text={category} query={query} /> />
+      <ArticleThumbnail image={article.image} category={category} />
       <div className="min-w-0 flex-1">
         <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#edf2e9] px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-leaf"><HighlightText text={category} query={query} /></span>{featured && <span className="rounded-full bg-[#fbf1df] px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#aa6e2d]">Today’s pick</span>}<span className="ml-auto text-xs text-[#929890]">{dateLabel(article.published)}</span></div>
-        <p className="mb-2 text-xs font-semibold tracking-wide text-[#738075]"><HighlightText text=<HighlightText text={article.source} query={query} /> query={query} /></p><h3 className={`font-serif leading-snug text-ink ${featured ? 'text-2xl md:text-[27px]' : 'text-xl'}`}><HighlightText text={title} query={query} /></h3><p className="mt-3 max-w-3xl text-sm leading-6 text-[#69746c]"><HighlightText text={summary} query={query} /></p><a href={article.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-leaf transition group-hover:text-ink">Read full story <span aria-hidden="true">→</span></a>
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#738075]"><HighlightText text={article.source} query={query} /></p><h3 className={`font-serif leading-snug text-ink ${featured ? 'text-2xl md:text-[27px]' : 'text-xl'}`}><HighlightText text={title} query={query} /></h3><p className="mt-3 max-w-3xl text-sm leading-6 text-[#69746c]"><HighlightText text={summary} query={query} /></p><a href={article.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-leaf transition group-hover:text-ink">Read full story <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>;
