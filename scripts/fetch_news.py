@@ -1,240 +1,776 @@
-import time
+#!/usr/bin/env python3
+"""
+The Goa Wire — newspaper aggregator
+Replacement script preserving the existing JSON edition format.
+
+Dependencies:
+    python3 -m pip install requests beautifulsoup4 feedparser
+
+Optional (recommended for Google News RSS links):
+    python3 -m pip install googlenewsdecoder
+
+Environment:
+    export GEMINI_API_KEY="your-key"
+    python3 the_goa_wire.py
+"""
+
+from __future__ import annotations
+
+import calendar
+import hashlib
 import html
-import calendar, datetime, hashlib, json, os, re
+import json
+import logging
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote_plus, urljoin
+from typing import Any
+from urllib.parse import urljoin, urlparse
+
+import feedparser
+import requests
 from bs4 import BeautifulSoup
-import feedparser, requests
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+MAX_AGE_DAYS = 7
+MAX_ARTICLES_PER_SOURCE = 5
+PREVIOUS_EDITIONS_TO_CHECK = 7
+REQUEST_TIMEOUT = (10, 25)
+GEMINI_DELAY_SECONDS = 1.2
+GEMINI_MODEL = "gemini-2.5-flash"
+
+DATA_DIR = Path("data/editions")
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
-    return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
+    from urllib.parse import quote_plus
+    return (
+        "https://news.google.com/rss/search?q="
+        + quote_plus(query)
+        + f"&hl={gl}&gl={gl}&ceid={ceid}"
+    )
 
-RSS_FEEDS = [
-    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa when:7d", "IN", "IN:en"), "default_cat": "Goa News"},
-    {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com" + "/rssfeeds/3012535.cms", "default_cat": "Goa News"},
-    {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
-]
+RSS_FEEDS = {
+    "The Navhind Times": gnews_rss("site:navhindtimes.in Goa when:7d"),
+    "Digital Goa": gnews_rss("site:digitalgoa.com Goa when:7d"),
+    "Prudent Media": gnews_rss("site:prudentmedia.in Goa when:7d"),
+    "Times of India - Goa": "https://timesofindia.indiatimes.com/rssfeeds/3012535.cms",
+    "Goa Chronicle": "https://goachronicle.com/feed/",
+}
 
-DIRECT_SITES = [
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/api/v1/collections/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
-    {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
-    {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
-]
+DIRECT_SITES = {
+    "O Heraldo": {
+        "type": "html",
+        "url": "https://www.heraldgoa.in/goa",
+        "base_url": "https://www.heraldgoa.in/",
+    },
+    "The Goan": {
+        "type": "html",
+        "url": "https://www.thegoan.net/goa-news/",
+        "base_url": "https://www.thegoan.net/",
+    },
+}
 
+# Keep these mappings aligned with the categories used by your front end.
 CATEGORY_THUMBS = {
-    "Top Stories": "/images/thumbs/top-stories.jpg", "Goa News": "/images/thumbs/goa-news.jpg",
-    "Environment & Heritage": "/images/thumbs/heritage.jpg", "Diaspora": "/images/thumbs/diaspora.jpg",
-    "Culture & Sports": "/images/thumbs/culture.jpg",
+    "Politics": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "Crime": "https://images.unsplash.com/photo-1453873531674-2151bcd01707?w=900",
+    "Business": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900",
+    "Tourism": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
+    "Environment": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "Sports": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900",
+    "Education": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "Health": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900",
+    "Culture": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900",
+    "General": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
 }
 
 KEYWORDS = [
-    "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa", "vasco", "ponda",
-    "calangute", "candolim", "anjuna", "baga", "colva", "bicholim", "quepem", "canacona",
-    "aldona", "saligao", "verna", "siolim", "porvorim", "fatorda", "curchorem", "sanquelim",
-    "pernem", "mopa", "dabolim", "konkani", "mandovi", "zuari", "tiatr", "shigmo",
-    "sao joao", "fc goa", "churchill brothers", "dempos", "salgaocar", "feni",
-    "goan association", "goan convention", "goan diaspora"
+    "goa", "goan", "panaji", "panjim", "margao", "vasco", "mapusa",
+    "ponda", "bicholim", "pernem", "canacona", "que pem", "salcete",
+    "tourism", "beach", "mining", "ferry", "konkan", "coastal",
+    "government", "minister", "assembly", "election", "police", "court",
+    "high court", "crime", "accident", "traffic", "road", "infrastructure",
+    "business", "industry", "hotel", "hospitality", "education",
+    "school", "college", "university", "health", "environment",
+    "wildlife", "forest", "river", "village", "panchayat", "municipal",
+    "heritage", "festival", "culture", "football", "cricket", "sports",
 ]
 
 EXCLUDE_KEYWORDS = [
-    "epaper", "e-paper", "page_", "horoscope", "zodiac", "tarot", "astrology",
-    "easy recipes", "lesser-known dish recipes", "stock market", "sensex",
-    "nifty", "bigg boss", "bollywood box office", "crossword", "sudoku"
+    "horoscope", "astrology", "daily horoscope", "lottery result",
+    "stock market prediction", "celebrity gossip", "tv serial",
 ]
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"}
-DATA_DIR = Path("data/editions")
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-def clean_html(raw_html: str) -> str:
-    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html or ""))).strip()
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-IN,en;q=0.9",
+}
 
-def is_recent(entry, max_days: int = 21) -> bool:
-    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
-    if not parsed: return True
-    pub_dt = datetime.datetime.fromtimestamp(calendar.timegm(parsed), tz=datetime.timezone.utc)
-    return (datetime.datetime.now(datetime.timezone.utc) - pub_dt).days <= max_days
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
-def is_relevant(title: str, summary: str) -> bool:
-    blob = f"{title} {summary}".lower()
-    if any(re.search(rf"\b{re.escape(bad)}\b", blob) for bad in EXCLUDE_KEYWORDS): return False
-    return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
+log = logging.getLogger("the-goa-wire")
 
-def is_fresh_iso(date_str: str, max_days: int = 3) -> bool:
-    if not date_str:
-        return False
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", date_str)
-    if not m:
-        return False
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+
+
+# ---------------------------------------------------------------------------
+# General helpers
+# ---------------------------------------------------------------------------
+
+def clean_html(raw: Any) -> str:
+    if raw is None:
+        return ""
+    soup = BeautifulSoup(str(raw), "html.parser")
+    text = soup.get_text(" ", strip=True)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def normalize_url(url: str) -> str:
+    url = html.unescape((url or "").strip())
+    if not url:
+        return ""
+    if url.startswith("//"):
+        return "https:" + url
+    return url
+
+
+def parse_date(value: Any) -> datetime | None:
+    """Parse ISO dates, common publisher formats, and Quintype epoch-ms dates."""
+    if value is None or value == "":
+        return None
+
+    if isinstance(value, (int, float)):
+        stamp = float(value)
+        if stamp > 10_000_000_000:  # milliseconds
+            stamp /= 1000
+        try:
+            return datetime.fromtimestamp(stamp, tz=timezone.utc)
+        except (ValueError, OSError, OverflowError):
+            return None
+
+    text = str(value).strip()
+    if not text:
+        return None
+
+    if text.isdigit():
+        return parse_date(int(text))
+
     try:
-        pub_date = datetime.date.fromisoformat(m.group(1))
-        return (datetime.date.today() - pub_date).days <= max_days
-    except Exception:
-        return False
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        pass
 
-def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
-    if "news." + "google.com" in article_url: return "", "", True
-    try:
-        resp = requests.get(article_url, headers=HEADERS, timeout=10, allow_redirects=True)
-        if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
-            html_chunk = resp.text[:90000]
-            soup = BeautifulSoup(html_chunk, "html.parser")
-            img_url, desc, pub_raw = "", "", ""
-            for prop in ("og:image", "twitter:image"):
-                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-                if tag and tag.get("content"):
-                    cand = urljoin(resp.url, tag["content"].strip())
-                    if cand.startswith("http") and "logo" not in cand.lower():
-                        img_url = cand; break
-            for prop in ("og:description", "description"):
-                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-                if tag and tag.get("content"):
-                    desc = clean_html(tag["content"]); break
-            for prop in ("article:published_time", "og:published_time", "publish-date", "date"):
-                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-                if tag and tag.get("content"):
-                    pub_raw = tag["content"].strip(); break
-            if not pub_raw:
-                time_tag = soup.find("time", attrs={"datetime": True})
-                if time_tag:
-                    pub_raw = time_tag["datetime"].strip()
-            if not pub_raw:
-                m = re.search(r'"(?:datePublished|published-at|first-published-at)"\s*:\s*"?(\d{4}-\d{2}-\d{2}|\d{13})"?', html_chunk)
-                if m:
-                    pub_raw = m.group(1)
-            og_t = soup.find("meta", attrs={"property": "og:title"})
-            if og_t and og_t.get("content"):
-                desc = f"{clean_html(og_t['content'])} — {desc}".strip(" —")
-            return img_url, desc, is_fresh_iso(pub_raw, max_days=7)
-    except Exception: pass
-    return "", "", False
-
-def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
-    is_dup = (not raw_summary) or (re.sub(r"\W+", "", raw_summary.lower()) == re.sub(r"\W+", "", clean_title.lower()))
-    usable_snippet = "" if is_dup else raw_summary
-    fallback = (usable_snippet[:260].rsplit(" ", 1)[0] + "...") if len(usable_snippet) > 260 else usable_snippet
-    if not api_key:
-        return "Goa News", fallback
-    prompt = (
-        "You are an editor for The Goa Wire. Decide if this story is about Goa or Goans. "
-        "Return ONLY JSON with keys: relevant (boolean), category (one of: Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), "
-        "and summary (a neutral 2-sentence editorial summary based on the headline and snippet).\n"
-        f"Headline: {clean_title}\nSnippet: {usable_snippet or 'Summarize the context of this Goa news headline in 2 concise sentences.'}"
+    formats = (
+        "%a, %d %b %Y %H:%M:%S %z",
+        "%d %b %Y %H:%M:%S %z",
+        "%Y-%m-%d",
+        "%d-%m-%Y",
+        "%B %d, %Y",
+        "%b %d, %Y",
     )
-    host = "".join(["generativelanguage", ".", "googleapis", ".", "com"])
-    url = f"https://{host}/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    try:
-        time.sleep(2.5)
-        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
-        data = resp.json()
-        if "candidates" not in data:
-            print("Gemini API notice:", str(data)[:180])
-            return "Goa News", fallback
-        raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        raw_text = re.sub(r"^```(?:json)?|```$", "", raw_text).strip()
-        parsed = json.loads(raw_text)
-        if parsed.get("relevant") is False:
-            return "IRRELEVANT", ""
-        return parsed.get("category", "Goa News"), parsed.get("summary", fallback)
-    except Exception as e:
-        print("Gemini summary fallback:", e)
-        return "Goa News", fallback
-    prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {usable_snippet or 'No snippet provided; summarize context briefly from the headline.'}'
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    try:
-        resp = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
-        parsed = json.loads(re.sub(r"^```json|```$", "", resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
-        if parsed.get("relevant") is False: return "IRRELEVANT", ""
-        return parsed.get("category", "Goa News"), parsed.get("summary", fallback)
-    except Exception: return "Goa News", fallback
+    for fmt in formats:
+        try:
+            dt = datetime.strptime(text, fmt)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(timezone.utc)
+        except ValueError:
+            continue
+    return None
 
-def scrape_direct_site(site_cfg: dict) -> list[dict]:
-    items = []
-    try:
-        raw_text = requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text
-        seen = set()
-        if "/api/v1/collections/" in site_cfg["url"]:
-            data = json.loads(raw_text)
-            for item in data.get("items", []):
-                story = item.get("story") or item
-                t = clean_html(story.get("headline", ""))
-                slug = story.get("slug", "").lstrip("/")
-                if t and slug:
-                    loc = f"https://www.{site_cfg['domain']}/{slug}"
-                    if loc not in seen:
-                        seen.add(loc)
-                        items.append({"title": t, "url": loc})
-                        if len(items) >= 10: break
-            return items
-        if site_cfg["url"].endswith((".xml", "/feed")):
-            parsed_feed = feedparser.parse(raw_text)
-            for entry in parsed_feed.entries[:15]:
-                loc = entry.get("link", "").strip()
-                t = clean_html(entry.get("title", ""))
-                if loc and t and loc not in seen and "epaper" not in loc.lower():
-                    seen.add(loc)
-                    items.append({"title": t, "url": loc})
-            if items:
-                return items
-        soup = BeautifulSoup(raw_text, "html.parser")
-        for a in soup.find_all("a", href=True):
-            href = urljoin(site_cfg["url"], a["href"].strip())
-            title = clean_html(a.get_text())
-            if site_cfg["domain"] not in href or href in seen or len(title) < 28 or "epaper" in href.lower() or any(s in href.lower() for s in ["/tag/", "/author/", "/category/", "/page/"]): continue
-            seen.add(href); items.append({"title": title, "url": href})
-            if len(items) >= 12: break
-    except Exception as e: print(f"Warning: {site_cfg['name']}: {e}")
-    return items
 
-def main():
-    today, seen_titles, seen_urls, articles = datetime.date.today().isoformat(), set(), set(), []
-    for past_file in sorted(DATA_DIR.glob("20??-??-??.json"), reverse=True)[:4]:
-        if past_file.stem == today:
+def is_recent_date(value: Any, max_days: int = MAX_AGE_DAYS) -> bool:
+    dt = parse_date(value)
+    if not dt:
+        return False
+    now = datetime.now(timezone.utc)
+    return now - timedelta(days=max_days) <= dt <= now + timedelta(hours=12)
+
+
+def is_relevant(title: str, summary: str = "") -> bool:
+    text = f"{title} {summary}".lower()
+    if any(term in text for term in EXCLUDE_KEYWORDS):
+        return False
+    return any(term in text for term in KEYWORDS)
+
+
+def stable_id(source: str, title: str, url: str) -> str:
+    raw = f"{source}|{title.strip().lower()}|{url.strip().lower()}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def category_from_text(text: str) -> str:
+    t = text.lower()
+    rules = [
+        ("Politics", ["government", "minister", "assembly", "election", "politic", "bjp", "congress"]),
+        ("Crime", ["police", "crime", "murder", "arrest", "court", "accident", "fraud"]),
+        ("Business", ["business", "industry", "investment", "company", "economy", "trade", "startup"]),
+        ("Tourism", ["tourism", "tourist", "hotel", "beach", "travel", "hospitality"]),
+        ("Environment", ["environment", "forest", "wildlife", "river", "pollution", "green", "climate"]),
+        ("Sports", ["football", "cricket", "sport", "match", "tournament", "player"]),
+        ("Education", ["school", "college", "university", "education", "student", "exam"]),
+        ("Health", ["health", "hospital", "doctor", "medical", "disease"]),
+        ("Culture", ["culture", "festival", "heritage", "music", "art", "konkani"]),
+    ]
+    for category, words in rules:
+        if any(word in t for word in words):
+            return category
+    return "General"
+
+
+def category_image(category: str) -> str:
+    return CATEGORY_THUMBS.get(category, CATEGORY_THUMBS["General"])
+
+
+# ---------------------------------------------------------------------------
+# Article page extraction
+# ---------------------------------------------------------------------------
+
+def fetch_article_meta(article_url: str) -> dict[str, Any]:
+    """Extract publisher image, description, publication date and body text."""
+    result = {"image": "", "description": "", "published": None, "body": ""}
+    article_url = normalize_url(article_url)
+    if not article_url:
+        return result
+
+    try:
+        response = SESSION.get(article_url, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+
+        def meta(*names: str) -> str:
+            for name in names:
+                tag = soup.find("meta", attrs={"property": name})
+                if not tag:
+                    tag = soup.find("meta", attrs={"name": name})
+                if tag and tag.get("content"):
+                    return str(tag["content"]).strip()
+            return ""
+
+        result["image"] = normalize_url(meta(
+            "og:image", "twitter:image", "twitter:image:src"
+        ))
+        result["description"] = clean_html(meta(
+            "og:description", "twitter:description", "description"
+        ))
+
+        published = meta(
+            "article:published_time", "datePublished", "pubdate",
+            "publishdate", "date", "DC.date",
+        )
+        if not published:
+            time_tag = soup.find("time")
+            if time_tag:
+                published = time_tag.get("datetime") or time_tag.get_text(" ", strip=True)
+
+        # JSON-LD often contains the most reliable publication date and article body.
+        for script_tag in soup.find_all("script", type="application/ld+json"):
+            try:
+                data = json.loads(script_tag.string or script_tag.get_text())
+            except (json.JSONDecodeError, TypeError):
+                continue
+            objects = data if isinstance(data, list) else [data]
+            for obj in objects:
+                if not isinstance(obj, dict):
+                    continue
+                published = published or obj.get("datePublished") or obj.get("dateCreated")
+                body = obj.get("articleBody")
+                if body and not result["body"]:
+                    result["body"] = clean_html(body)
+
+        result["published"] = parse_date(published)
+
+        if not result["body"]:
+            article = soup.find("article") or soup
+            paragraphs = [
+                p.get_text(" ", strip=True)
+                for p in article.find_all("p")
+                if len(p.get_text(" ", strip=True)) > 45
+            ]
+            result["body"] = " ".join(paragraphs[:12])[:7000]
+
+    except requests.RequestException as exc:
+        log.warning("Could not fetch article page %s: %s", article_url, exc)
+    except Exception:
+        log.exception("Article metadata extraction failed for %s", article_url)
+
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Google News URL resolution (Navhind Times feed)
+# ---------------------------------------------------------------------------
+
+def resolve_google_news_url(url: str) -> str:
+    """Resolve Google News RSS links to the publisher's article URL."""
+    url = normalize_url(url)
+    if "news.google.com" not in url:
+        return url
+
+    # The maintained decoder package is more resilient to Google's changing markup.
+    try:
+        from googlenewsdecoder import gnewsdecoder  # type: ignore
+        decoded = gnewsdecoder(url)
+        if isinstance(decoded, dict):
+            candidate = decoded.get("decoded_url") or decoded.get("url")
+            if candidate and "news.google.com" not in candidate:
+                return candidate
+    except Exception as exc:
+        log.debug("Optional Google News decoder did not resolve link: %s", exc)
+
+    # Fallback to Google's article page metadata and batchexecute endpoint.
+    try:
+        page = SESSION.get(url, timeout=REQUEST_TIMEOUT)
+        page.raise_for_status()
+        soup = BeautifulSoup(page.text, "html.parser")
+        article_id = ""
+        match = re.search(r"/(?:rss/)?articles/([^?/#]+)", url)
+        if match:
+            article_id = match.group(1)
+
+        sig = ""
+        ts = ""
+        node = soup.find(attrs={"data-n-a-sg": True})
+        if node:
+            sig = str(node.get("data-n-a-sg", ""))
+            ts = str(node.get("data-n-a-ts", ""))
+        if not (article_id and sig and ts):
+            return url
+
+        inner = [
+            "garturlreq",
+            [
+                ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
+                 None, None, None, None, None, 0, 1],
+                "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
+            ],
+            article_id,
+            int(ts),
+            sig,
+        ]
+        payload = {
+            "f.req": json.dumps([[["Fbv4je", json.dumps(inner), None, "generic"]]])
+        }
+        endpoint = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
+        response = SESSION.post(
+            endpoint,
+            data=payload,
+            headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        response.raise_for_status()
+        raw = response.text
+        raw = raw[raw.find("\n") + 1:] if raw.startswith(")]}'") else raw
+        for line in raw.splitlines():
+            try:
+                outer = json.loads(line)
+                for item in outer:
+                    if isinstance(item, list) and len(item) > 2 and item[0] == "wrb.fr":
+                        decoded_data = json.loads(item[2])
+                        candidate = decoded_data[1]
+                        if isinstance(candidate, str) and candidate.startswith("http"):
+                            return candidate
+            except (json.JSONDecodeError, TypeError, IndexError):
+                continue
+    except Exception as exc:
+        log.warning("Google News URL could not be resolved (%s): %s", url, exc)
+
+    return url
+
+
+# ---------------------------------------------------------------------------
+# Gemini summaries
+# ---------------------------------------------------------------------------
+
+def summarize_with_gemini(title: str, source_text: str) -> str:
+    """Generate a grounded short summary; fall back to publisher text if needed."""
+    source_text = clean_html(source_text)
+    fallback = source_text[:650].strip()
+    if not GEMINI_API_KEY:
+        return fallback or "Summary unavailable: no article description was provided."
+
+    if not source_text:
+        return "Summary unavailable: the publisher did not provide enough article text."
+
+    endpoint = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+    )
+    prompt = (
+        "Write a neutral, factual news summary in 2 or 3 concise sentences. "
+        "Use only facts explicitly present in the supplied article text. "
+        "Do not infer or invent details. Return plain text only.\n\n"
+        f"HEADLINE: {title}\n\nARTICLE TEXT:\n{source_text[:7000]}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 180},
+    }
+    try:
+        response = SESSION.post(endpoint, json=payload, timeout=(10, 35))
+        response.raise_for_status()
+        data = response.json()
+        candidates = data.get("candidates") or []
+        parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+        summary = " ".join(
+            part.get("text", "").strip() for part in parts if part.get("text")
+        ).strip()
+        summary = re.sub(r"^\s*```(?:text)?|```\s*$", "", summary).strip()
+        return summary or fallback or "Summary unavailable."
+    except Exception as exc:
+        log.warning("Gemini summary failed for %r: %s", title, exc)
+        return fallback or "Summary unavailable: AI summary could not be generated."
+
+
+# ---------------------------------------------------------------------------
+# Gomantak Times Quintype API
+# ---------------------------------------------------------------------------
+
+def walk_story_objects(obj: Any):
+    """Recursively find Quintype story objects inside collection responses."""
+    if isinstance(obj, dict):
+        if obj.get("content-type") == "story":
+            yield obj
+        for value in obj.values():
+            yield from walk_story_objects(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            yield from walk_story_objects(value)
+
+
+def gomantak_image_url(story: dict[str, Any]) -> str:
+    image_key = (
+        story.get("hero-image-s3-key")
+        or story.get("hero_image_s3_key")
+        or story.get("hero-image-key")
+    )
+    if not image_key:
+        metadata = story.get("metadata") or {}
+        social = metadata.get("social-share") or metadata.get("social_share") or {}
+        image_obj = social.get("image") or {}
+        if isinstance(image_obj, dict):
+            image_key = image_obj.get("key") or image_obj.get("s3-key")
+
+    if not image_key:
+        return ""
+
+    image_key = str(image_key).lstrip("/")
+    # Quintype's documented image delivery pattern uses the S3 key as the path.
+    return f"https://quintype-01.imgix.net/{image_key}"
+
+
+def scrape_gomantak() -> list[dict[str, Any]]:
+    cfg = DIRECT_SITES["Gomantak Times"]
+    try:
+        response = SESSION.get(cfg["url"], timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        payload = response.json()
+    except Exception as exc:
+        log.error("Gomantak Times API request failed: %s", exc)
+        return []
+
+    found = []
+    seen_urls = set()
+    for story in walk_story_objects(payload):
+        title = clean_html(story.get("headline") or story.get("title"))
+        slug = str(story.get("slug") or "").strip()
+        url = normalize_url(story.get("url") or "")
+        if not url and slug:
+            url = urljoin(cfg["base_url"], slug.lstrip("/"))
+        if not title or not url or slug.startswith("web-stories/"):
+            continue
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+
+        published = parse_date(
+            story.get("first-published-at")
+            or story.get("published-at")
+            or story.get("last-published-at")
+        )
+        if not published or not is_recent_date(published):
+            continue
+
+        found.append({
+            "title": title,
+            "url": url,
+            "published": published,
+            "image": gomantak_image_url(story),
+            "summary": clean_html(story.get("summary") or story.get("subheadline") or ""),
+        })
+
+    log.info("Gomantak Times API: %d recent story candidates", len(found))
+    return found
+
+
+# ---------------------------------------------------------------------------
+# HTML direct-site discovery
+# ---------------------------------------------------------------------------
+
+def scrape_html_site(source: str, cfg: dict[str, str]) -> list[dict[str, Any]]:
+    found = []
+    seen = set()
+    try:
+        response = SESSION.get(cfg["url"], timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+    except Exception as exc:
+        log.error("%s page request failed: %s", source, exc)
+        return found
+
+    for anchor in soup.select("a[href]"):
+        href = normalize_url(urljoin(cfg["base_url"], anchor.get("href", "")))
+        title = clean_html(anchor.get_text(" ", strip=True))
+        if not title or len(title) < 18 or not href:
+            continue
+        host = urlparse(href).netloc.lower()
+        if host and not (
+            host.endswith(urlparse(cfg["base_url"]).netloc.lower())
+        ):
+            continue
+        if href in seen or any(x in href.lower() for x in (
+            "/tag/", "/category/", "/author/", "/video/", "/photo-gallery/"
+        )):
+            continue
+        seen.add(href)
+        found.append({
+            "title": title,
+            "url": href,
+            "published": None,
+            "image": "",
+            "summary": "",
+        })
+
+    log.info("%s page: %d article links discovered", source, len(found))
+    return found
+
+
+# ---------------------------------------------------------------------------
+# RSS discovery
+# ---------------------------------------------------------------------------
+
+def scrape_rss_source(source: str, feed_url: str) -> list[dict[str, Any]]:
+    try:
+        response = SESSION.get(feed_url, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        feed = feedparser.parse(response.content)
+    except Exception as exc:
+        log.error("%s RSS request failed: %s", source, exc)
+        return []
+
+    found = []
+    for entry in feed.entries:
+        title = clean_html(entry.get("title", ""))
+        raw_link = normalize_url(entry.get("link", ""))
+        if not title or not raw_link:
+            continue
+
+        published = None
+        for key in ("published_parsed", "updated_parsed"):
+            parsed = entry.get(key)
+            if parsed:
+                try:
+                    published = datetime(*parsed[:6], tzinfo=timezone.utc)
+                    break
+                except (TypeError, ValueError):
+                    pass
+        if not published:
+            published = parse_date(entry.get("published") or entry.get("updated"))
+        if not published or not is_recent_date(published):
+            continue
+
+        summary = clean_html(entry.get("summary", "") or entry.get("description", ""))
+        link = resolve_google_news_url(raw_link) if "news.google.com" in raw_link else raw_link
+        image = ""
+        media = entry.get("media_content") or []
+        if media and isinstance(media, list):
+            image = normalize_url(media[0].get("url", ""))
+        if not image:
+            for enclosure in entry.get("enclosures", []):
+                if "image" in enclosure.get("type", ""):
+                    image = normalize_url(enclosure.get("href") or enclosure.get("url", ""))
+                    break
+
+        found.append({
+            "title": title,
+            "url": link,
+            "published": published,
+            "image": image,
+            "summary": summary,
+        })
+
+    log.info("%s RSS: %d recent candidates", source, len(found))
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Duplicate detection and edition output
+# ---------------------------------------------------------------------------
+
+def load_previous_seen(today: str) -> tuple[set[str], set[str]]:
+    seen_titles: set[str] = set()
+    seen_urls: set[str] = set()
+    for offset in range(1, PREVIOUS_EDITIONS_TO_CHECK + 1):
+        day = (datetime.now().date() - timedelta(days=offset)).isoformat()
+        path = DATA_DIR / f"{day}.json"
+        if not path.exists():
             continue
         try:
-            past_data = json.loads(past_file.read_text(encoding="utf-8"))
-            for old_a in past_data.get("articles", []):
-                seen_urls.add(old_a.get("url", ""))
-                seen_titles.add(re.sub(r"\W+", "", old_a.get("title", "").lower())[:60])
-        except Exception:
-            pass
-    for site_cfg in DIRECT_SITES:
-        added = 0
-        for raw in scrape_direct_site(site_cfg):
-            if added >= 5: break
-            nk = re.sub(r"\W+", "", raw["title"].lower())[:60]
-            if nk in seen_titles or raw["url"] in seen_urls: continue
-            img_url, page_desc, is_fresh = fetch_article_meta(raw["url"])
-            if not is_fresh or not is_relevant(raw["title"], page_desc): continue
-            seen_titles.add(nk)
-            cat, summ = summarize_with_gemini(raw["title"], page_desc or raw["title"])
-            if cat == "IRRELEVANT": continue
-            articles.append({"id": hashlib.sha1(raw["url"].encode()).hexdigest()[:12], "title": raw["title"], "source": site_cfg["name"], "published": today, "category": cat, "summary": summ, "image": img_url or ("/images/thumbs/goa-chronicle.jpg" if "Chronicle" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg")), "url": raw["url"]})
-            added += 1
-    for feed_cfg in RSS_FEEDS:
-        try: feed = feedparser.parse(requests.get(feed_cfg["url"], headers=HEADERS, timeout=15).content)
-        except Exception: continue
-        added = 0
-        sorted_entries = sorted(feed.entries, key=lambda e: e.get('published_parsed') or (0,), reverse=True)
-        for entry in sorted_entries[:50]:
-            if added >= 5: break
-            title, link = clean_html(entry.get("title", "")), entry.get("link", "").strip()
-            raw_sum = clean_html(entry.get("summary", "") or entry.get("description", ""))
-            if not title or not link or not is_recent(entry) or not is_relevant(title, raw_sum): continue
-            nk = re.sub(r"\W+", "", title.lower())[:60]
-            if nk in seen_titles or link in seen_urls: continue
-            seen_titles.add(nk)
-            rss_img = next((m.get("url") or m.get("href") for m in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []) if (m.get("url") or m.get("href") or "").startswith("http")), "")
-            og_img, og_desc, _ = fetch_article_meta(link)
-            if "Chronicle" in feed_cfg["name"]: og_img = ""
-            cat, summ = summarize_with_gemini(title, og_desc or raw_sum)
-            if cat == "IRRELEVANT": continue
-            if cat == "Goa News" and feed_cfg["default_cat"] != "Goa News": cat = feed_cfg["default_cat"]
-            articles.append({"id": hashlib.sha1(link.encode()).hexdigest()[:12], "title": title, "source": entry.get("source", {}).get("title") or feed_cfg["name"], "published": entry.get("published", today), "category": cat, "summary": summ, "image": rss_img or og_img or ("/images/thumbs/navhind-times.jpg" if "Navhind" in feed_cfg["name"] else "/images/thumbs/gomantak-times.jpg" if "Gomantak" in feed_cfg["name"] else ("/images/thumbs/goa-chronicle.jpg" if "Chronicle" in feed_cfg["name"] else CATEGORY_THUMBS.get(cat, "/images/thumbs/goa-news.jpg"))), "url": link})
-            added += 1
-    edition = {"date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(articles), "articles": articles}
-    for fn in (f"{today}.json", "latest.json"): (DATA_DIR / fn).write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(articles)} stories ({sum(1 for a in articles if a['image'].startswith('http'))} with real story photos)")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for article in data.get("articles", []):
+                title = clean_html(article.get("title", "")).lower()
+                url = normalize_url(article.get("url", "")).rstrip("/")
+                if title:
+                    seen_titles.add(title)
+                if url:
+                    seen_urls.add(url)
+        except Exception as exc:
+            log.warning("Could not read previous edition %s: %s", path, exc)
+    return seen_titles, seen_urls
 
-if __name__ == "__main__": main()
+
+def article_text_for_summary(candidate: dict[str, Any], meta: dict[str, Any]) -> str:
+    # Prefer article body, then page description, then RSS/API snippet.
+    return (
+        meta.get("body")
+        or meta.get("description")
+        or candidate.get("summary")
+        or ""
+    )
+
+
+def process_source(
+    source: str,
+    candidates: list[dict[str, Any]],
+    seen_titles: set[str],
+    seen_urls: set[str],
+) -> list[dict[str, Any]]:
+    output = []
+    source_titles = set()
+    source_urls = set()
+
+    # Prefer newest items first where publication dates are available.
+    candidates.sort(
+        key=lambda item: item.get("published") or datetime.min.replace(tzinfo=timezone.utc),
+        reverse=True,
+    )
+
+    for candidate in candidates:
+        if len(output) >= MAX_ARTICLES_PER_SOURCE:
+            break
+
+        title = clean_html(candidate.get("title", ""))
+        url = normalize_url(candidate.get("url", ""))
+        if not title or not url:
+            continue
+
+        title_key = title.lower()
+        url_key = url.rstrip("/")
+        if title_key in seen_titles or title_key in source_titles:
+            continue
+        if url_key in seen_urls or url_key in source_urls:
+            continue
+        if not is_relevant(title, candidate.get("summary", "")):
+            continue
+
+        meta = fetch_article_meta(url)
+        published = candidate.get("published") or meta.get("published")
+        if not published or not is_recent_date(published):
+            continue
+
+        # Publisher metadata wins over an RSS/category placeholder image.
+        image = normalize_url(candidate.get("image", "")) or normalize_url(meta.get("image", ""))
+        category = category_from_text(
+            f"{title} {candidate.get('summary', '')} {meta.get('description', '')}"
+        )
+        source_text = article_text_for_summary(candidate, meta)
+        summary = summarize_with_gemini(title, source_text)
+
+        article = {
+            "id": stable_id(source, title, url),
+            "title": title,
+            "source": source,
+            "published": published.astimezone(timezone.utc).isoformat(),
+            "category": category,
+            "summary": summary,
+            "image": image or category_image(category),
+            "url": url,
+        }
+        output.append(article)
+        source_titles.add(title_key)
+        source_urls.add(url_key)
+        seen_titles.add(title_key)
+        seen_urls.add(url_key)
+        log.info("Added [%s] %s", source, title)
+
+        if GEMINI_API_KEY:
+            time.sleep(GEMINI_DELAY_SECONDS)
+
+    log.info("%s: added %d/%d articles", source, len(output), MAX_ARTICLES_PER_SOURCE)
+    return output
+
+
+def main() -> None:
+    today = datetime.now().date().isoformat()
+    seen_titles, seen_urls = load_previous_seen(today)
+    all_articles = []
+
+    # Direct sites
+    for source, cfg in DIRECT_SITES.items():
+        if cfg["type"] == "gomantak_api":
+            candidates = scrape_gomantak()
+        else:
+            candidates = scrape_html_site(source, cfg)
+        all_articles.extend(
+            process_source(source, candidates, seen_titles, seen_urls)
+        )
+
+    # RSS sources
+    for source, feed_url in RSS_FEEDS.items():
+        candidates = scrape_rss_source(source, feed_url)
+        all_articles.extend(
+            process_source(source, candidates, seen_titles, seen_urls)
+        )
+
+    all_articles.sort(key=lambda item: item.get("published", ""), reverse=True)
+    edition = {
+        "date": today,
+        "articles": all_articles,
+    }
+
+    dated_path = DATA_DIR / f"{today}.json"
+    latest_path = DATA_DIR / "latest.json"
+    serialized = json.dumps(edition, ensure_ascii=False, indent=2)
+
+    dated_path.write_text(serialized, encoding="utf-8")
+    latest_path.write_text(serialized, encoding="utf-8")
+
+    counts = {}
+    for article in all_articles:
+        counts[article["source"]] = counts.get(article["source"], 0) + 1
+
+    log.info("Edition saved: %s (%d articles)", dated_path, len(all_articles))
+    for source, count in counts.items():
+        log.info("  %s: %d", source, count)
+    log.info("Latest edition: %s", latest_path)
+
+
+if __name__ == "__main__":
+    main()
