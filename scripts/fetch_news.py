@@ -1,3 +1,4 @@
+import time
 import html
 import calendar, datetime, hashlib, json, os, re
 from pathlib import Path
@@ -15,7 +16,7 @@ RSS_FEEDS = [
 ]
 
 DIRECT_SITES = [
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/api/v1/collections/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
 ]
@@ -97,7 +98,7 @@ def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
                 if time_tag:
                     pub_raw = time_tag["datetime"].strip()
             if not pub_raw:
-                m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html_chunk)
+                m = re.search(r'"(?:datePublished|published-at|first-published-at)"\s*:\s*"?(\d{4}-\d{2}-\d{2}|\d{13})"?', html_chunk)
                 if m:
                     pub_raw = m.group(1)
             og_t = soup.find("meta", attrs={"property": "og:title"})
@@ -124,6 +125,7 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     host = "".join(["generativelanguage", ".", "googleapis", ".", "com"])
     url = f"https://{host}/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     try:
+        time.sleep(2.5)
         resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
         data = resp.json()
         if "candidates" not in data:
@@ -152,6 +154,19 @@ def scrape_direct_site(site_cfg: dict) -> list[dict]:
     try:
         raw_text = requests.get(site_cfg["url"], headers=HEADERS, timeout=12).text
         seen = set()
+        if "/api/v1/collections/" in site_cfg["url"]:
+            data = json.loads(raw_text)
+            for item in data.get("items", []):
+                story = item.get("story") or item
+                t = clean_html(story.get("headline", ""))
+                slug = story.get("slug", "").lstrip("/")
+                if t and slug:
+                    loc = f"https://www.{site_cfg['domain']}/{slug}"
+                    if loc not in seen:
+                        seen.add(loc)
+                        items.append({"title": t, "url": loc})
+                        if len(items) >= 10: break
+            return items
         if site_cfg["url"].endswith((".xml", "/feed")):
             parsed_feed = feedparser.parse(raw_text)
             for entry in parsed_feed.entries[:15]:
