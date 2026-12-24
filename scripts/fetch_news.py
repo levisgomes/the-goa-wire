@@ -15,6 +15,7 @@ RSS_FEEDS = [
 ]
 
 DIRECT_SITES = [
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
 ]
@@ -102,7 +103,7 @@ def fetch_article_meta(article_url: str) -> tuple[str, str, bool]:
             og_t = soup.find("meta", attrs={"property": "og:title"})
             if og_t and og_t.get("content"):
                 desc = f"{clean_html(og_t['content'])} — {desc}".strip(" —")
-            return img_url, desc, is_fresh_iso(pub_raw, max_days=3)
+            return img_url, desc, is_fresh_iso(pub_raw, max_days=7)
     except Exception: pass
     return "", "", False
 
@@ -112,7 +113,31 @@ def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     is_dup = (not raw_summary) or (re.sub(r"\W+", "", raw_summary.lower()) == re.sub(r"\W+", "", clean_title.lower()))
     usable_snippet = "" if is_dup else raw_summary
     fallback = (usable_snippet[:260].rsplit(" ", 1)[0] + "...") if len(usable_snippet) > 260 else usable_snippet
-    if not api_key: return "Goa News", fallback
+    if not api_key:
+        return "Goa News", fallback
+    prompt = (
+        "You are an editor for The Goa Wire. Decide if this story is about Goa or Goans. "
+        "Return ONLY JSON with keys: relevant (boolean), category (one of: Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), "
+        "and summary (a neutral 2-sentence editorial summary based on the headline and snippet).\n"
+        f"Headline: {clean_title}\nSnippet: {usable_snippet or 'Summarize the context of this Goa news headline in 2 concise sentences.'}"
+    )
+    host = "".join(["generativelanguage", ".", "googleapis", ".", "com"])
+    url = f"https://{host}/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    try:
+        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
+        data = resp.json()
+        if "candidates" not in data:
+            print("Gemini API notice:", str(data)[:180])
+            return "Goa News", fallback
+        raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        raw_text = re.sub(r"^```(?:json)?|```$", "", raw_text).strip()
+        parsed = json.loads(raw_text)
+        if parsed.get("relevant") is False:
+            return "IRRELEVANT", ""
+        return parsed.get("category", "Goa News"), parsed.get("summary", fallback)
+    except Exception as e:
+        print("Gemini summary fallback:", e)
+        return "Goa News", fallback
     prompt = f'Return ONLY JSON with keys "relevant" (bool), "category" (Top Stories, Goa News, Environment & Heritage, Diaspora, Culture & Sports), and "summary" (neutral 2 sentences).\nHeadline: {title}\nSnippet: {usable_snippet or 'No snippet provided; summarize context briefly from the headline.'}'
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     try:
