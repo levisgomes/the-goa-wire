@@ -1,8 +1,58 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-24T01:08:14.275079+00:00",
-  "count": 9,
+  "generated_at": "2026-12-24T01:22:41.390382+00:00",
+  "count": 19,
   "articles": [
+    {
+      "id": "3109be68a998",
+      "title": "In damp Goa monsoon, some warm cheer for tourism",
+      "source": "Gomantak Times",
+      "published": "2026-12-23",
+      "category": "Goa News",
+      "summary": "As the skyline turns gloomy with rain clouds waiting to burst, the good news for tourism stakeholders in Goa is that the off-season is bringing a group of forei",
+      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-11%2Fj69iqo1c%2Fgoa-beach-monsoons.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+      "url": "https://www.gomantaktimes.com/news/goa/in-damp-goa-monsoon-some-warm-cheer-for-tourism"
+    },
+    {
+      "id": "b7cff53ea184",
+      "title": "Goa's new RORO ferry service set to boost tourism appeal",
+      "source": "Gomantak Times",
+      "published": "2026-12-23",
+      "category": "Goa News",
+      "summary": "Come July 14, the scenic Ribandar–Chorao ferry crossing in Goa will get a major upgrade with the introduction of the state’s first Roll-On/Roll-Off (RORO) ferry",
+      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-10%2Fmlhfq990%2FRORO-Ferry-Goa-Ribandar-Chorao-Ferry?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+      "url": "https://www.gomantaktimes.com/news/goa/goas-new-roro-ferry-service-set-to-boost-tourism-appeal"
+    },
+    {
+      "id": "fe011e7446d9",
+      "title": "Goa without its green is Goa gone",
+      "source": "Gomantak Times",
+      "published": "2026-12-23",
+      "category": "Goa News",
+      "summary": "Halia sits with her mother along the promenade after their last walk along the coast before they return home, after spending a month in their second home in Goa",
+      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-09%2Fkxitz6ft%2Fgoa-beach.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+      "url": "https://www.gomantaktimes.com/news/goa/goa-without-its-green-is-goa-gone"
+    },
+    {
+      "id": "c177ec65d951",
+      "title": "Rain or moonshine, North Goa stays awake at night",
+      "source": "Gomantak Times",
+      "published": "2026-12-23",
+      "category": "Goa News",
+      "summary": "The rains do not seem to have hampered nightlife in North Goa with tourists still able to enjoy Bollywood beats well into the early morning despite raindrops dr",
+      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-07%2Flxlduq7e%2Fnightlife-goa?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+      "url": "https://www.gomantaktimes.com/news/goa/rain-or-moonshine-north-goa-stays-awake-at-night"
+    },
+    {
+      "id": "8fb0c618c78f",
+      "title": "Beyond beaches, love for horticulture blooms in Goan hearts",
+      "source": "Gomantak Times",
+      "published": "2026-12-23",
+      "category": "Goa News",
+      "summary": "The monsoon rains have taken Goa by storm, and drone images of the waterlogged streets make the city resemble the Venice of the East. Plastic waste dumped into",
+      "image": "https://media.assettype.com/gomantaktimes%2F2025-07-06%2F0gleaa79%2Fterrace-garden-in-goa.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+      "url": "https://www.gomantaktimes.com/news/goa/beyond-beaches-love-for-horticulture-blooms-goan-hearts"
+    },
     {
       "id": "f8f856cb02d3",
       "title": "HC Directs Goa Govt To Release Pending DSS Payments By December 28",
@@ -92,6 +142,56 @@
       "summary": "Adv Kadam named working president of 28th Goa Yuva Mahotsav",
       "image": "https://static.prudentmedia.in/thegoan/uploads/news/159111_Adv-Kadam.jpg",
       "url": "https://www.thegoan.net/goa-inshorts/adv-kadam-named-working-president-of-28th-goa-yuva-mahotsav/159111.html"
+    },
+    {
+      "id": "a979f98921b5",
+      "title": "Milk prices up, Goa Dairy retailers fear losing customers to rival brands - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "Sun, 20 Dec 2026 19:32:07 GMT",
+      "category": "Goa News",
+      "summary": "Milk prices up, Goa Dairy retailers fear losing customers to rival brands &nbsp;&nbsp; The Navhind Times",
+      "image": "/images/thumbs/goa-news.jpg",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNY2FFVC1hemNyWHNfSE1id0o5Rk1weVdncHpuXy1yNy01SEFrc2JxSmpJb2NFVklPbjRDbjRfT2RhQ3NzZ1BCLXBEMTVyOTlHcGR6Ym5oV1ItcGgzbDNiYzR3NWN0Q2VmWi1zUGlWMWc0ZjctcFlZUm1IU04yNEtSLWM2Ti1qSHFrazJyYi1nU3VIbG1LTFNFb0xMU2FZTnBwNDR3eWdMTlQ?oc=5"
+    },
+    {
+      "id": "0f88ad5b3514",
+      "title": "Goa in driver seat against Karnataka - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "Sun, 20 Dec 2026 18:59:39 GMT",
+      "category": "Goa News",
+      "summary": "Goa in driver seat against Karnataka &nbsp;&nbsp; The Navhind Times",
+      "image": "/images/thumbs/goa-news.jpg",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Jek1iSVBtNFlvMXNha1M2NHVGN1ZrY0h5NF9oY01zSVR4MGdHeGQ5OWloNFFLY0NESklXS3RSTFZjbWo1SHFoR3FQb1FaT3RneWp6ek9qeWJmZnkzNnNTVm95ZGFiS0FGQWVJTnZuODc4MU5OX3FZ?oc=5"
+    },
+    {
+      "id": "d0333234b7af",
+      "title": "Vasco, Panaji, parts of Salcete under higher environmental pressure: Study - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "Sun, 20 Dec 2026 19:32:47 GMT",
+      "category": "Goa News",
+      "summary": "Vasco, Panaji, parts of Salcete under higher environmental pressure: Study &nbsp;&nbsp; The Navhind Times",
+      "image": "/images/thumbs/goa-news.jpg",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTTJzcjR2NUxCWU1QZEJQblRSaUxUelZZTXVfVWJ1VkxGRW9MeTNqRkQ0YUZKSlRNRTN3M3JISkQ2cDI2NndYb2Z0X3ZTQkxnZkJwQjFkcGpmTHA3NGhIbHhkV2o4bWo0Y0tINF9SbWxReHkxOG9PNXZmLUZadlBzbU5uYXF1WnlrMG5EQjY5dndHdVJxc2VRYVlNWFFPWUZqRFA5MUItRQ?oc=5"
+    },
+    {
+      "id": "c199fe66298d",
+      "title": "DGP calls for discipline in Goa police force - The Navhind Times",
+      "source": "The Navhind Times",
+      "published": "Sun, 20 Dec 2026 19:15:03 GMT",
+      "category": "Goa News",
+      "summary": "DGP calls for discipline in Goa police force &nbsp;&nbsp; The Navhind Times",
+      "image": "/images/thumbs/goa-news.jpg",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMUhxQmh4T0luQndQRGFHTUc4bFFvb2UxRlUtVkxDeHFZcExoTVFFSVhzSUpxN1Iwb2ItZ19vVUVVVDFoX1NhQ0Z2NDdFTFBvTDllRUs1NHRjdzVZdUtpMlBmdXNGbDJLNVY2cEZfNVJ0QTlOYmhYSkdUT2FBLUx1LWRYVQ?oc=5"
+    },
+    {
+      "id": "50b8169201d3",
+      "title": "Goa’s first Christmas in 630 CE - navhindtimes.in",
+      "source": "navhindtimes.in",
+      "published": "Sun, 20 Dec 2026 18:30:39 GMT",
+      "category": "Goa News",
+      "summary": "Goa’s first Christmas in 630 CE &nbsp;&nbsp; navhindtimes.in",
+      "image": "/images/thumbs/goa-news.jpg",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6elFubEhrUzRrWjVPRjh5Z1BoZTA0SXpvWjViTTZXRjJYNGE4bk1UeWdHTXNVb1ZiS0p3d3Zrd2tWVXBteEhnc0d3Y09kQ2FRVWM1Rl9obUtYY1pybnNnUGdXTVRRcVl3dUg4LXBLMlU?oc=5"
     }
   ]
 }

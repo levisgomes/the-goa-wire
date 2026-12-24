@@ -8,15 +8,15 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
     return f"https://news.{'google.com'}/rss/search?q={quote_plus(query)}&hl=en-{gl}&gl={gl}&ceid={ceid}"
 
 RSS_FEEDS = [
+    {"name": "The Navhind Times", "url": gnews_rss("site:navhindtimes.in Goa", "IN", "IN:en"), "default_cat": "Goa News"},
     {"name": "Times of India - Goa", "url": "https://timesofindia." + "indiatimes.com", "default_cat": "Goa News"},
     {"name": "Goa Chronicle", "url": "https://goachronicle." + "com/feed/", "default_cat": "Goa News"},
-    {"name": "The Navhind Times", "url": "https://www." + "navhindtimes.in/feed/", "default_cat": "Goa News"},
 ]
 
 DIRECT_SITES = [
+    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com" + "/news/goa", "domain": "gomantaktimes.com", "default_cat": "Goa News"},
     {"name": "O Heraldo", "url": "https://www." + "heraldgoa.in/goa", "domain": "heraldgoa.in", "default_cat": "Goa News"},
     {"name": "The Goan", "url": "https://www." + "thegoan.net/goa-news/", "domain": "thegoan.net", "default_cat": "Goa News"},
-    {"name": "Gomantak Times", "url": "https://www." + "gomantaktimes.com", "domain": "https://gomantaktimes.com", "default_cat": "Goa News"},
 ]
 
 CATEGORY_THUMBS = {
@@ -99,7 +99,7 @@ def scrape_direct_site(site_cfg: dict) -> list[dict]:
         for a in soup.find_all("a", href=True):
             href = urljoin(site_cfg["url"], a["href"].strip())
             title = clean_html(a.get_text())
-            if site_cfg["domain"] not in href or href in seen or len(title) < 35 or "epaper" in href.lower() or any(s in href.lower() for s in ["/tag/", "/author/", "/category/", "/page/"]): continue
+            if site_cfg["domain"] not in href or href in seen or len(title) < 28 or "epaper" in href.lower() or any(s in href.lower() for s in ["/tag/", "/author/", "/category/", "/page/"]): continue
             seen.add(href); items.append({"title": title, "url": href})
             if len(items) >= 12: break
     except Exception as e: print(f"Warning: {site_cfg['name']}: {e}")
