@@ -23,6 +23,14 @@ FEEDS = [
     {"name": "Google News - Goan Diaspora", "url": gnews_rss('"Goan community" OR "Goan association" OR "Goans in" OR "Goan diaspora"', "CA", "CA:en"), "default_cat": "Diaspora"},
 ]
 
+CATEGORY_THUMBS = {
+    "Top Stories": "/images/thumbs/top-stories.jpg",
+    "Goa News": "/images/thumbs/goa-news.jpg",
+    "Environment & Heritage": "/images/thumbs/heritage.jpg",
+    "Diaspora": "/images/thumbs/diaspora.jpg",
+    "Culture & Sports": "/images/thumbs/culture.jpg",
+}
+
 KEYWORDS = [
     "goa", "goan", "goans", "panaji", "panjim", "margao", "mapusa",
     "vasco", "ponda", "calangute", "candolim", "anjuna", "baga", "colva",
@@ -60,37 +68,26 @@ def is_relevant(title: str, summary: str) -> bool:
         return False
     return any(re.search(rf"\b{re.escape(kw)}\b", blob) for kw in KEYWORDS)
 
-from googlenewsdecoder import new_decoderv1
-
-def resolve_publisher_url(article_url: str) -> str:
-    if "news." + "google.com" in article_url:
+def extract_thumbnail(entry, article_url: str, category: str) -> str:
+    """Uses direct RSS enclosure/media or og:image if available; otherwise falls back to Goa category photo."""
+    for media in entry.get("media_content", []) + entry.get("media_thumbnail", []) + entry.get("enclosures", []):
+        u = media.get("url") or media.get("href") or ""
+        if u.startswith("http"):
+            return u
+    if "news." + "google.com" not in article_url:
         try:
-            decoded = new_decoderv1(article_url, interval=0.5)
-            if decoded.get("status") and decoded.get("decoded_url"):
-                return decoded["decoded_url"]
+            resp = requests.get(article_url, headers=HEADERS, timeout=8, allow_redirects=True)
+            if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
+                soup = BeautifulSoup(resp.text[:50000], "html.parser")
+                for prop in ("og:image", "twitter:image"):
+                    tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+                    if tag and tag.get("content"):
+                        img_url = urljoin(resp.url, tag["content"].strip())
+                        if img_url.startswith("http"):
+                            return img_url
         except Exception:
             pass
-    return article_url
-
-def extract_thumbnail(entry, article_url: str) -> str:
-    """Checks RSS media tags first, decodes Google News URLs, and reads og:image preview."""
-    for media in entry.get("media_content", []) + entry.get("media_thumbnail", []):
-        if media.get("url", "").startswith("http"):
-            return media["url"]
-    target_url = resolve_publisher_url(article_url)
-    try:
-        resp = requests.get(target_url, headers=HEADERS, timeout=10, allow_redirects=True)
-        if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
-            soup = BeautifulSoup(resp.text[:60000], "html.parser")
-            for prop in ("og:image", "twitter:image"):
-                tag = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
-                if tag and tag.get("content"):
-                    img_url = urljoin(resp.url, tag["content"].strip())
-                    if img_url.startswith("http") and "google.com" not in img_url and "gstatic.com" not in img_url:
-                        return img_url
-    except Exception:
-        pass
-    return ""
+    return CATEGORY_THUMBS.get(category, "/images/thumbs/goa-news.jpg")
 
 def summarize_with_gemini(title: str, raw_summary: str) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -147,7 +144,7 @@ def main():
             if category == "Goa News" and feed_cfg["default_cat"] != "Goa News":
                 category = feed_cfg["default_cat"]
 
-            image_url = extract_thumbnail(entry, link)
+            image_url = extract_thumbnail(entry, link, category)
 
             articles.append({
                 "id": hashlib.sha1(link.encode()).hexdigest()[:12],
@@ -165,8 +162,7 @@ def main():
     out_file = DATA_DIR / f"{today}.json"
     out_file.write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
     (DATA_DIR / "latest.json").write_text(json.dumps(edition, indent=2, ensure_ascii=False), encoding="utf-8")
-    with_imgs = sum(1 for a in articles if a.get("image"))
-    print(f"Saved {len(articles)} stories ({with_imgs} with thumbnails) to {out_file}")
+    print(f"Saved {len(articles)} stories with thumbnails to {out_file}")
 
 if __name__ == "__main__":
     main()
