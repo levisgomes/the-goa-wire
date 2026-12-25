@@ -1,285 +1,215 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "articles": [
     {
-      "id": "3e49238b99f61adb",
-      "title": "Goa Beaches Remain Busy Amid Social Media Campaign Targeting Tourism - Prudent Media Goa",
+      "id": "1a6cc602d1d0428f",
+      "title": "Goa notifies 1st drinking water supply policy, targets zero non-revenue water and 24x7 supply, bars consumers from installing high-power pumps and sets 10-15-day deadline for grievance redressal",
+      "source": "Times of India - Goa",
+      "published": "2026-12-25T10:13:21+00:00",
+      "category": "General",
+      "summary": "Goa notified a water operations policy, targeting zero non-revenue losses and statewide round-the-clock supply. State and district missions will monitor water quality and quantity through local community testing programs. Nal Jal Mitra teams will repair pipeline failures, while GIPARD will train these local teams. GIS and IoT will track assets, water levels, quality and consumption patterns using live data.",
+      "image": "https://static.toiimg.com/photo/msid-137037867,imgsize-1944003.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/goa-notifies-1st-drinking-water-supply-policy-targets-zero-non-revenue-water-and-24x7-supply-bars-consumers-from-installing-high-power-pumps-and-sets-10-15-day-deadline-for-grievance-redressal/articleshow/137037607.cms"
+    },
+    {
+      "id": "9a1bc03f8146e4f0",
+      "title": "Bhandari Samaj Seeks Minimum 12 Assembly Tickets From Each Party - Prudent Media Goa",
       "source": "Prudent Media",
-      "published": "2026-12-24T14:04:00+00:00",
+      "published": "2026-12-25T09:40:00+00:00",
+      "category": "Politics",
+      "summary": "Community submits memorandum to political parties ahead of 2027 Goa Assembly elections, citing significant Bhandari population in 17 constit The Gomantak Bhandari Samaj has urged all political parties in Goa to allot a minimum of 12 Assembly tickets to candidates from the Bhandari community for the 2027 Assembly elections. The community has submitted a memorandum to political parties, seeking adequate representation in the upcoming elections and urging them to consider the community's presence across the state. According to the Samaj, the Bhandari community has a sizeable population in 17 Assembly constituencies. It has therefore demanded tha",
+      "image": "https://img.youtube.com/vi/0kYN-DUDlko/0.jpg",
+      "url": "https://prudentmedia.in/politics/bhandari-samaj-seeks-minimum-12-assembly-tickets-from-each-party/39504.html"
+    },
+    {
+      "id": "ffffbdd2574a0165",
+      "title": "Goa to reward private sector employees for 20 years of service with Rs 15,000; govt clarifies eligibility, exclusions and verification process",
+      "source": "Times of India - Goa",
+      "published": "2026-12-25T09:25:48+00:00",
+      "category": "Politics",
+      "summary": "Goa will provide a one-time payment to more than 4,000 private-sector employees who complete 20 years of service. Chief Minister Pramod Sawant said eligible workers across multiple companies may apply under the Goa Seva Gaurav Yojna. Applicants must submit verified employment certificates and service records; overlapping periods count once. Workers who left before the qualifying date, lack required service, or are outside statutory coverage will not qualify.",
+      "image": "https://static.toiimg.com/photo/msid-137036992,imgsize-66004.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/goa-to-reward-private-sector-employees-for-20-years-of-service-with-rs-15000-govt-clarifies-eligibility-exclusions-and-verification-process/articleshow/137036871.cms"
+    },
+    {
+      "id": "7c45ae7e688c8374",
+      "title": "Goa Cyber Crime Police Freeze â¹21 Lakh in Fake Trading App Scam",
+      "source": "O Heraldo",
+      "published": "2026-12-25T09:15:56+00:00",
+      "category": "Crime",
+      "summary": "Goa Cyber Crime Police arrested 41-year-old Keralam resident in connection with an â¹87 lakh online investment fraud. After spotting a Facebook ad promising high returns, the complainant was contacted on WhatsApp by someone calling herself Aishwarya and urged to invest via the âQuantaraâ app. Between November 21 and December 7, 2026, he transferred â¹87 lakh without receiving payouts. Cyber Crime SP Jivba Dalvi said funds moved through three accounts in the accusedâs name nationwide; police secured â¹21 lakh under lien and are tracing â¹66 lakh.",
+      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/images-19.jpg",
+      "url": "https://www.heraldgoa.in/goa/goa-cyber-crime-police-freeze-%e2%82%b921-lakh-in-fake-trading-app-scam/500115/"
+    },
+    {
+      "id": "dd08bd85794d0528",
+      "title": "Two years after paying for PNG connections, Goa residents say pipelines remain incomplete as oil companies block LPG refills, raising concerns ahead of New Year",
+      "source": "Times of India - Goa",
+      "published": "2026-12-25T09:10:58+00:00",
+      "category": "General",
+      "summary": "Panaji residents face LPG refill blocks because authorities say PNG reaches their societies. Many say they paid connection fees years ago, but kitchen pipelines remain missing despite meters and deadlines. At Milroc Retreat, households fear a New Year fuel crunch. GNGPL blames societies; residents point to unpaid workers, abandoned trenches and damaged road and water-line repairs. A contractor is due to finish work, while 2,000 homes remain without PNG.",
+      "image": "https://static.toiimg.com/photo/msid-137036704,imgsize-148100.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/two-years-after-paying-for-png-connections-goa-residents-say-pipelines-remain-incomplete-as-oil-companies-block-lpg-refills-raising-concerns-ahead-of-new-year/articleshow/137036670.cms"
+    },
+    {
+      "id": "1d9d8ecc9dc40b38",
+      "title": "Shirodkar Predicts At Least 27 Seats for BJP in Goa Assembly Polls",
+      "source": "O Heraldo",
+      "published": "2026-12-25T09:05:04+00:00",
+      "category": "Politics",
+      "summary": "Speaking at Altinho in Panaji, Water Resources and Cooperation Minister Subhash Shirodkar predicted the BJP would capture at least 27 seats in the Goa Assembly election. He stated that he intends to contest Shiroda again and anticipates winning for a ninth time by 3,000 to 4,000 votes. According to Shirodkar, alliances will be determined by the central leadership, while candidates will be announced after the polls are declared, with winnability serving as the primary factor.",
+      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/images-18.jpg",
+      "url": "https://www.heraldgoa.in/goa/shirodkar-predicts-at-least-27-seats-for-bjp-in-goa-assembly-polls/500110/"
+    },
+    {
+      "id": "54c2e25b75a6f122",
+      "title": "PM Modi To Visit Goa On January 12 As BJP Announces Jan Ashirwad Yatra - Prudent Media Goa",
+      "source": "Prudent Media",
+      "published": "2026-12-25T08:58:00+00:00",
+      "category": "Politics",
+      "summary": "Booth Vijay Abhiyan to begin on December 26, followed by Jan Ashirwad Yatra from January 2; campaign to conclude in Sankhali on January 17 The BJP has announced an extensive public outreach campaign in Goa ahead of the 2027 Assembly elections, with Prime Minister Narendra Modi scheduled to visit the state on January 12. Addressing the media, BJP Goa president Damodar (Damu) Naik said the party's Booth Vijay Abhiyan will begin on December 26 and continue until December 30. The campaign will focus on strengthening the party's booth-level organisation and reaching out to voters across the state. He further announced that the BJP's Jan Ashirwad Y",
+      "image": "https://img.youtube.com/vi/DCYnnjekfQ8/0.jpg",
+      "url": "https://prudentmedia.in/politics/pm-modi-to-visit-goa-on-january-12-as-bjp-announces-jan-ashirwad-yatra/39502.html"
+    },
+    {
+      "id": "8711ec6f7a45c729",
+      "title": "Hundreds Gather at Margaoâs Holy Spirit Church for Midnight Mass",
+      "source": "O Heraldo",
+      "published": "2026-12-25T07:21:10+00:00",
+      "category": "General",
+      "summary": "A large number of devotees attended the midnight Mass at the Holy Spirit Church in Margao to celebrate the birth of Jesus Christ. The celebrations began with a special prayer, followed by the blessing of the crib and the Eucharistic celebration marking the birth of Jesus. The Mass was led by the main celebrant, Fr Dominic Noronha, along with other priests.",
+      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/1M2sdtF41Nc-HD.jpg",
+      "url": "https://www.heraldgoa.in/goa/hundreds-gather-at-margaos-holy-spirit-church-for-midnight-mass/500103/"
+    },
+    {
+      "id": "5fadcb5e8e3c7acc",
+      "title": "CM extends Christmas greetings, calls for strengthening spirit of brotherhood - digitalgoa",
+      "source": "Digital Goa",
+      "published": "2026-12-25T06:16:57+00:00",
+      "category": "Politics",
+      "summary": "Digital Goa, Dec 25 – Chief Minister Pramod Sawant extended Christmas greetings, describing the festival as a celebration of compassion and goodwill. In his Christmas message, the CM called upon people to strengthen the spirit of brotherhood and uphold the values of peace, kindness and service to humanity that define the true spirit of Goa. He wished everyone happiness, good health and prosperity.",
+      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/christmasadbig.jpeg",
+      "url": "https://digitalgoa.com/cm-extends-christmas-greetings-calls-for-strengthening-spirit-of-brotherhood/"
+    },
+    {
+      "id": "2441e4f085bd568c",
+      "title": "Centre notifies Goa’s ST population at 9.9%, paving way for reservation of four Assembly seats - digitalgoa",
+      "source": "Digital Goa",
+      "published": "2026-12-25T05:47:07+00:00",
+      "category": "Politics",
+      "summary": "Digital Goa, Dec 25 – The Registrar General of India and Census Commissioner has notified Goa’s Scheduled Tribe (ST) population at 1,33,156, constituting 9.9% of the state’s total population of 13,47,668, based on the 2001 Census. The notification, issued on December 24 under the Readjustment of Representation of Scheduled Tribes in Assembly Constituencies of the State of Goa Act, 2025, paves the way for reservation of four Assembly constituencies for STs. The development comes a day after the High Court modified its interim order, permitting the Census Commissioner to notify the ST population figures. However, the constitutional validity of",
+      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/streservationgoa.jpg",
+      "url": "https://digitalgoa.com/centre-notifies-goas-st-population-at-9-9-paving-way-for-reservation-of-four-assembly-seats/"
+    },
+    {
+      "id": "8c6be7b3bab49d47",
+      "title": "Goa Celebrates Christmas With Faith, Festivity And Togetherness - Prudent Media Goa",
+      "source": "Prudent Media",
+      "published": "2026-12-25T05:17:00+00:00",
+      "category": "General",
+      "summary": "Churches, homes and public spaces across the state lit up with festive decorations as people came together to celebrate Christmas, spreadi Christmas was celebrated with religious fervour and festive cheer across Goa on Friday, December 25, with churches, homes and public spaces adorned with colourful lights, stars and Christmas decorations. The celebrations brought families, friends and communities together, marking the birth of Jesus Christ and reflecting the message of love, compassion, peace and brotherhood. Churches across the state witnessed prayers and special Christmas services, with devotees gathering to offer prayers and celebrate th",
+      "image": "https://img.youtube.com/vi/69cmxlH-4hc/0.jpg",
+      "url": "https://prudentmedia.in/culture/goa-celebrates-christmas-with-faith-festivity-and-togetherness/39500.html"
+    },
+    {
+      "id": "b87626676a0d7f78",
+      "title": "In distress? A shake of your mobile handset could soon alert Goa police",
+      "source": "Times of India - Goa",
+      "published": "2026-12-25T00:29:00+00:00",
+      "category": "Crime",
+      "summary": "",
+      "image": "https://static.toiimg.com/photo/msid-137026700,imgsize-404776.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/in-distress-a-shake-of-your-mobile-handset-could-soon-alert-goa-police/articleshow/137026701.cms"
+    },
+    {
+      "id": "4ccb3f6ac3424b8c",
+      "title": "Goa police arrest Kerala man in Rs 87L online investment fraud",
+      "source": "Times of India - Goa",
+      "published": "2026-12-25T00:27:00+00:00",
+      "category": "Crime",
+      "summary": "",
+      "image": "https://static.toiimg.com/photo/msid-135717919,imgsize-1533128.cms",
+      "url": "https://timesofindia.indiatimes.com/city/goa/goa-police-arrest-kerala-man-in-rs-87l-online-investment-fraud/articleshow/137026976.cms"
+    },
+    {
+      "id": "f50d59081817d619",
+      "title": "Congress bats for Goa’s identity through three Bills in Lok Sabha",
+      "source": "The Goan",
+      "published": "2026-12-24T18:17:54+00:00",
+      "category": "Politics",
+      "summary": "Proposals seek dual citizenship, state control over six rivers and Mormugao Port Trust status The Goa Pradesh Congress Committee (GPCC) has welcomed the introduction of three Private Member’s Bills in the Lok Sabha by South Goa MP Capt Viriato Fernandes, describing them as an important step towards protecting Goa’s identity, natural resources and the interests of Goemkars. The three Bills are: The Constitution (Amendment) Bill, 2025 – Dual Citizenship: Seeks to enable dual citizenship, benefiting people of Goan origin settled abroad and others across India who have relinquished Indian citizenship to acquire foreign nationality. The National W",
+      "image": "https://www.thegoan.net/assets/images/thegoan_og.png",
+      "url": "https://www.thegoan.net/goa-news/congress-bats-for-goa’s-identity-through-three-bills-in-lok-sabha/159222.html"
+    },
+    {
+      "id": "bf187ecf69dcf0df",
+      "title": "Milind Naik To Join Congress Tomorrow, Eight Councillors Quit BJP - Prudent Media Goa",
+      "source": "Prudent Media",
+      "published": "2026-12-24T14:56:43+00:00",
+      "category": "Politics",
+      "summary": "Former Mormugao MLA’s Congress Entry Scheduled At Sada; Resignations From His Camp Add To BJP’s Political Challenge Former minister and three-time BJP MLA from Mormugao Milind Naik is set to join the Congress tomorrow evening at a ceremony scheduled at Ambedkar Hall, Sada, at 6.30 pm. In a significant political development ahead of the 2027 Assembly elections, eight councillors aligned with Naik have also resigned from the BJP's primary membership. Those who have quit include former chairpersons Leo Rodrigues and Damodar Kaskar, along with Damodar Naik, Kunali Parsekar, Manjusha Pilankar, Prajay Mayekar, Ramchandra Kamat and Dayanand Naik. Th",
+      "image": "https://img.youtube.com/vi/pknWGSq-Coo/0.jpg",
+      "url": "https://prudentmedia.in/politics/milind-naik-to-join-congress-tomorrow-eight-councillors-quit-bjp/39471.html"
+    },
+    {
+      "id": "4ff4d053e7827bfb",
+      "title": "Konkani Prime News 241226 - Prudent Media Goa",
+      "source": "Prudent Media",
+      "published": "2026-12-24T14:30:00+00:00",
+      "category": "Politics",
+      "summary": "Copyright (c) 2026 Prudent Media. All Rights Reserved",
+      "image": "https://img.youtube.com/vi/wE4ctbO35Og/maxresdefault.jpg",
+      "url": "https://prudentmedia.in/archivenews/konkani-prime-news-241226/27717.html"
+    },
+    {
+      "id": "a4b4a42f9192f0d6",
+      "title": "Woman dies, scooter rider injured in truck-scooter collision at Pale, Bicholim - digitalgoa",
+      "source": "Digital Goa",
+      "published": "2026-12-23T13:16:00+00:00",
+      "category": "Crime",
+      "summary": "Radhika Ghadi (56), a resident of Navarwada, Pale, succumbed to her injuries while undergoing treatment at GMC following a collision between a tipper truck and a scooter at Ambegal, Pale, Bicholim, on December 22. A scooter rider from Parodawada, Bicholim, also sustained injuries. Bicholim Police booked truck driver Swapnil Gawas (36) for alleged rash and negligent driving. According to police, the driver fled the spot, leaving the truck behind.",
+      "image": "https://digitalgoa.com/wp-content/uploads/2026/07/found-dead-1.jpg",
+      "url": "https://digitalgoa.com/woman-dies-scooter-rider-injured-in-truck-scooter-collision-at-pale-bicholim/"
+    },
+    {
+      "id": "83b0576143b74c54",
+      "title": "High Court orders strict enforcement of midnight music deadline during Christmas and New Year; notices to 81 alleged noise pollution violators - digitalgoa",
+      "source": "Digital Goa",
+      "published": "2026-12-23T13:13:00+00:00",
+      "category": "Crime",
+      "summary": "The High Court of Bombay at Goa has directed authorities to strictly enforce noise pollution regulations during the Christmas and New Year festive season, with no outdoor music permitted beyond 11.59 pm. The court has also directed the issuance of notices to 81 alleged noise pollution violators, including hotels, restaurants, clubs and other establishments in North Goa. SP North Goa and the Collector, North Goa have been asked to issue a special effective advisory and warning to the 81 establishments, Restaurants, clubs, etc most of which are located in located in Anjuna, Vagator, Chapora, Assagao, Arpora and surrounding areas. The North Goa",
+      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/pexels-caleboquendo-38345953-scaled.jpg",
+      "url": "https://digitalgoa.com/high-court-orders-strict-enforcement-of-midnight-music-deadline-during-christmas-and-new-year-notices-to-81-alleged-noise-pollution-violators/"
+    },
+    {
+      "id": "d9e6184f634b85c7",
+      "title": "Six injured, one seriously, in bus-car collision at Khaddem, Quepem - digitalgoa",
+      "source": "Digital Goa",
+      "published": "2026-12-23T12:53:00+00:00",
       "category": "Tourism",
-      "summary": "While visuals from popular beaches show tourist activity, TTAG says five-star hotels are reporting 85-90% occupancy, even as foreign arrival Goa's tourism sector has come under the spotlight following a series of negative posts on social media claiming that tourist footfall has declined and hotels and beaches are witnessing poor occupancy. However, scenes from popular tourist destinations such as Calangute, Baga, Arambol and Colva show visitors continuing to flock to the beaches during the Christmas season. Amid the online campaign, Goa Police have initiated action against social media accounts allegedly targeting the state's tourism image an",
-      "image": "https://img.youtube.com/vi/N3Da9JvlCtg/0.jpg",
-      "url": "https://prudentmedia.in/politics/goa-beaches-remain-busy-amid-social-media-campaign-targeting-tourism/39498.html"
+      "summary": "A car driver was seriously injured while five bus passengers sustained minor injuries in a collision between a bus and a car at Khaddem, Quepem. The Karnataka-registered bus was proceeding from Savordem towards Canacona, while the car was travelling from Karwar towards Margao.",
+      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-11.53.33-PM.jpeg",
+      "url": "https://digitalgoa.com/six-injured-one-seriously-in-bus-car-collision-at-khaddem-quepem/"
     },
     {
-      "id": "1fa3ebaed7f6fd9c",
-      "title": "Himanshu Goswami Allegedly Arranged Firearm Used In Goa Firing, Says Accused Sandip Chauhan - Prudent Media Goa",
-      "source": "Prudent Media",
-      "published": "2026-12-24T13:58:00+00:00",
-      "category": "Crime",
-      "summary": "Weapon yet to be recovered; Mumbai Crime Branch and Goa Police coordinate probe as Mapusa court extends custody of two accused by 14 days Accused Sandip Chauhan has allegedly told investigators that Himanshu Goswami arranged the firearm used in the shooting, according to sources familiar with the investigation. However, police have not yet recovered the firearm. Investigators suspect that the weapon may have been taken along by the accused while moving between states. The claim regarding the firearm and Himanshu Goswami's alleged role has not been officially confirmed by the police. Meanwhile, the Mumbai Crime Branch and Goa Police are report",
-      "image": "https://img.youtube.com/vi/yzr_oGToHr4/0.jpg",
-      "url": "https://prudentmedia.in/crime/himanshu-goswami-allegedly-arranged-firearm-used-in-goa-firing-says-accused-sandip-chauhan/39497.html"
-    },
-    {
-      "id": "c5685a36be726ea9",
-      "title": "Sawant Says ST Reservation Process Moving Forward, Tawadkar Expects Verdict On January 7 - Prudent Media Goa",
-      "source": "Prudent Media",
-      "published": "2026-12-24T13:58:00+00:00",
-      "category": "Politics",
-      "summary": "Chief Minister says the government will follow court directions, while Tribal Welfare Minister expresses confidence that political reservati Chief Minister Pramod Sawant said the Goa Government wants political reservation for Scheduled Tribes (STs) to be implemented and that the process is moving forward in accordance with the directions of the court. Tribal Welfare Minister Ramesh Tawadkar said the final court verdict on ST political reservation is expected on January 7. He expressed confidence that the reservation would be implemented in the 2027 Goa Assembly elections. Tawadkar said the availability of constituency-wise population data wou",
-      "image": "https://img.youtube.com/vi/Y8G4FAuF7UI/0.jpg",
-      "url": "https://prudentmedia.in/politics/sawant-says-st-reservation-process-moving-forward-tawadkar-expects-verdict-on-january-7/39496.html"
-    },
-    {
-      "id": "0683ccd7b42501d8",
-      "title": "Sudin Dhavalikar Firm On Contesting From Ponda, MGP Eyes 17 Seats - Prudent Media Goa",
-      "source": "Prudent Media",
-      "published": "2026-12-24T13:55:00+00:00",
-      "category": "Politics",
-      "summary": "Power Minister says MGP has begun preparations in 17 constituencies, but the final number of seats will depend on alliance arrangements Power Minister Sudin Dhavalikar has said that the Maharashtrawadi Gomantak Party (MGP) is preparing to contest 17 constituencies in the upcoming Goa Assembly elections, while making it clear that he intends to contest from Ponda. Dhavalikar said the party has already started its groundwork in the 17 constituencies, but the final number of seats it will contest will depend on the outcome of alliance discussions and the number of seats offered to MGP. He maintained that he is firm on contesting the upcoming Ass",
-      "image": "https://img.youtube.com/vi/Kgdq5y9cmqc/0.jpg",
-      "url": "https://prudentmedia.in/politics/sudin-dhavalikar-firm-on-contesting-from-ponda-mgp-eyes-17-seats/39495.html"
-    },
-    {
-      "id": "693fae379bf51511",
-      "title": "Goa Seva Gaurav Yojana: CM Announces ₹15,000 Aid For Workers With 20 Years Of Service - Prudent Media Goa",
-      "source": "Prudent Media",
-      "published": "2026-12-24T12:17:00+00:00",
-      "category": "General",
-      "summary": "Scheme offers one-time financial assistance of ₹15,000 to workers completing 20 or more years of service in Goa Chief Minister Pramod Sawant has launched the Goa Seva Gaurav Yojana 2026, a scheme aimed at recognising and supporting workers who have dedicated long years of service in the state. Under the scheme, eligible workers who have completed 20 or more years of service in Goa will receive one-time financial assistance of ₹15,000. The scheme will be implemented in two phases to cover different categories of eligible workers. The first phase will cover workers who have completed 20 or more years of continuous service with a single establis",
-      "image": "https://img.youtube.com/vi/9gU82Xbq5-Y/0.jpg",
-      "url": "https://prudentmedia.in/politics/goa-seva-gaurav-yojana-cm-announces-15000-aid-for-workers-with-20-years-of-service/39494.html"
-    },
-    {
-      "id": "f3bbfa284882d87e",
-      "title": "Third cybercrime case cracked in two days by Goa police; Kerala man arrested",
-      "source": "The Goan",
-      "published": "2026-12-24T10:53:36+00:00",
-      "category": "Crime",
-      "summary": "PANAJI: Goa Cyber Crime Police have arrested a 41-year-old man from Ernakulam, Kerala, in connection with an online investment fraud involving Rs 87 lakh, with Rs 21 lakh of the cheated amount secured under lien so far. The accused, identified as Rajagopal S, was arrested on December 22 following an investigation into a complaint filed by a Goa resident who was allegedly cheated through an online investment scheme. Police said the entire amount of Rs 87 lakh was credited to three bank accounts maintained in the accused's name. According to the police, the complainant was lured into the investment scheme after coming across a Facebook advertis",
-      "image": "https://static.prudentmedia.in/thegoan/uploads/news/159188_cyber-fraud-arrest.jpg",
-      "url": "https://www.thegoan.net/goa-news/third-cybercrime-case-cracked-in-two-days-by-goa-police-kerala-man-arrested/159188.html"
-    },
-    {
-      "id": "1c19681d6af0c81e",
-      "title": "Bicholim to Get 20-Lakh-Litre Water Tank at Lamgaon-Pajwada for Rs 2.07 Crore",
-      "source": "O Heraldo",
-      "published": "2026-12-24T10:24:31+00:00",
-      "category": "General",
-      "summary": "Bicholim: A new water storage tank with a capacity of 20 lakh litres will be constructed at Lamgaon-Pajwada in Bicholim at an estimated cost of Rs 2.07 crore. The foundation stone for the project was laid in the presence of Bicholim MLA Dr Chandrakant Shetye and Mayem MLA Premendra Shet. The new facility will supplement the existing water tank with a capacity of eight lakh litres, taking the total water storage capacity in the area to 28 lakh litres. Zilla Panchayat members Padmakar Malik and Kunda Mandrekar, municipal councillors Gunjan Korgaonkar, Deepa Shirgaonkar and Deepa Pal, along with local residents, were present at the foundation st",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-155349.png",
-      "url": "https://www.heraldgoa.in/goa/bicholim-to-get-20-lakh-litre-water-tank-at-lamgaon-pajwada-for-rs-2-07-crore/500043/"
-    },
-    {
-      "id": "e2eb437cda366b9b",
-      "title": "80% land acquired for Chorao bridge project, remaining acquisition being fast-tracked: CM - digitalgoa",
-      "source": "Digital Goa",
-      "published": "2026-12-24T10:04:29+00:00",
-      "category": "Politics",
-      "summary": "Chief Minister Pramod Sawant said that 80% of the land required for the proposed Chorao bridge project has been acquired, while the process of acquiring the remaining 20% is being fast-tracked. He attributed the delay in acquiring the remaining land to difficulties in tracing some of the landowners. Sawant said the project is on the government’s priority list and all necessary provisions have been made to commence bridge construction at the earliest once the land acquisition process is completed.",
-      "image": "https://digitalgoa.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-05-at-10.17.30-AM.jpeg",
-      "url": "https://digitalgoa.com/80-land-acquired-for-chorao-bridge-project-remaining-acquisition-being-fast-tracked-cm/"
-    },
-    {
-      "id": "ea83124be23f481a",
-      "title": "IFF calls Goa Police notice to block six X accounts unlawful, seeks withdrawal",
-      "source": "The Goan",
-      "published": "2026-12-24T09:57:23+00:00",
-      "category": "Crime",
-      "summary": "PANAJI: The Internet Freedom Foundation (IFF) has urged Goa Police to withdraw its notice directing social media platform X to block six accounts allegedly circulating defamatory and misleading content portraying Goa’s tourism industry negatively, calling the action unlawful and beyond the police's legal powers. In a statement issued on Thurday, the digital rights organisation questioned the legal basis of the notice. It said the notice directs X Corp to block six accounts and blacklist the users’ phone numbers and devices to prevent them from opening new accounts. The notice also warns X of possible action under Rule 7 of the Information Tec",
-      "image": "https://static.prudentmedia.in/thegoan/uploads/news/159187_iff.jpg",
-      "url": "https://www.thegoan.net/goa-news/iff-calls-goa-police-notice-to-block-six-x-accounts-unlawful-seeks-withdrawal/159187.html"
-    },
-    {
-      "id": "25c3a95ce485e95d",
-      "title": "Taleigao Resident Alleges Assault and Forced Disrobing Near Panaji KTC Bus Stand",
-      "source": "O Heraldo",
-      "published": "2026-12-24T09:44:06+00:00",
-      "category": "General",
-      "summary": "Panaji: A 44-year-old resident of Taleigao, identified as Mony Chen, has alleged that he was assaulted, verbally abused and forcibly disrobed by four men near the KTC bus stand in Panaji. In his complaint, Chen further alleged that after leaving the police station, two unidentified men riding a scooter followed him and threatened him. The allegations have raised concerns over the safety of the complainant, who claims to have faced intimidation even after approaching the police.",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-150941.png",
-      "url": "https://www.heraldgoa.in/goa/taleigao-resident-alleges-assault-and-forced-disrobing-near-panaji-ktc-bus-stand/500033/"
-    },
-    {
-      "id": "bd4625cf8bc31a03",
-      "title": "UGDP to Contest All 40 Goa Assembly Seats; Mickey Pacheco Takes Dig at Congress",
-      "source": "O Heraldo",
-      "published": "2026-12-24T09:12:10+00:00",
-      "category": "Politics",
-      "summary": "Panaji: The United Goans Democratic Party (UGDP) has announced its plans to contest all 40 seats in the upcoming Goa Assembly elections. Party leader Mickey Pacheco took a swipe at the Congress, describing it as a âfactory to import MLAs after electionsâ and questioning the partyâs decision to induct former minister Milind Naik. Pachecoâs remarks come amid discussions over political alliances and possible electoral arrangements ahead of the Assembly polls. By announcing its intention to contest all 40 constituencies, the UGDP has indicated that it plans to field candidates across Goa rather than restrict its electoral presence to sele",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2025/09/herald-goa-Social-Banner-1.jpg",
-      "url": "https://www.heraldgoa.in/goa/ugdp-to-contest-all-40-goa-assembly-seats-mickey-pacheco-takes-dig-at-congress/500030/"
-    },
-    {
-      "id": "fe2238a84c449951",
-      "title": "Goa targets 1 lakh visitors at Chorao's Dr Salim Ali bird sanctuary after renovation, with plans to train local residents as licensed tourist guides, introduce online ticket bookings and promote the site on social media",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T07:00:35+00:00",
-      "category": "Politics",
-      "summary": "After renovation, Goa expects the Dr Salim Ali sanctuary on Chorao to welcome 100,000 visitors. The government will train and license village residents as guides, creating jobs, while online ticketing and social media promotion are planned. Chief Minister Pramod Sawant said branding, cleanliness, and local storytelling will shape success. The sanctuary hosts about 100 bird species at a time, including winter visitors from Australia.",
-      "image": "https://static.toiimg.com/photo/msid-137006334,imgsize-367360.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/goa-targets-1-lakh-visitors-at-choraos-dr-salim-ali-bird-sanctuary-after-renovation-with-plans-to-train-local-residents-as-licensed-tourist-guides-introduce-online-ticket-bookings-and-promote-the-site-on-social-media/articleshow/137006335.cms"
-    },
-    {
-      "id": "32b70a1b97886791",
-      "title": "Goa Police Direct X to Block Six Accounts Over Alleged Defamatory Content on Tourism Industry",
-      "source": "O Heraldo",
-      "published": "2026-12-24T06:22:26+00:00",
-      "category": "Crime",
-      "summary": "Panaji: Goa Police have directed social media platform X, formerly known as Twitter, to block six accounts allegedly circulating defamatory and misleading content portraying Goaâs tourism industry in a negative light. The accounts named in the notice include Kanchan Srivastava (@Ms_Aflatoon), Neha Patel (@Neha_S_Patel), Rohit (@Rohit_p), Ayussh Sanghi (@ayusshsanghi), Pinki (@PinkiPragya) and Baabdo_d_Goan (@Sudhir_baab). The direction comes amid concerns over online content allegedly damaging the image of Goaâs tourism sector. The police have asked the platform to take action against the six identified accounts.",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-115201.png",
-      "url": "https://www.heraldgoa.in/goa/goa-police-direct-x-to-block-six-accounts-over-alleged-defamatory-content-on-tourism-industry/500021/"
-    },
-    {
-      "id": "edfab831dd7e44c3",
-      "title": "45 Workers Booked for Unlawful Assembly, Assault on Security Personnel at Zuarinagar",
-      "source": "O Heraldo",
-      "published": "2026-12-24T06:10:56+00:00",
-      "category": "Politics",
-      "summary": "Zuarinagar: Verna police have registered a case against five named persons and around 40 unidentified individuals, including unionised workers, for allegedly forming an unlawful assembly, damaging an access control system and assaulting security personnel at an office premises in Zuarinagar, Sancoale. According to the complaint filed by Anand Rajadhyaksha, a resident of Zuarinagar, the incident occurred on December 22, 2026, at around 10 am. The accused allegedly entered the office premises after forcibly damaging the turnstile access control system. They allegedly assaulted Head Security personnel Hombal Yadavendra and security staff Lakhi D",
-      "image": "https://www.heraldgoa.in/wp-content/uploads/2026/12/Screenshot-2026-12-24-113326.png",
-      "url": "https://www.heraldgoa.in/goa/45-workers-booked-for-unlawful-assembly-assault-on-security-personnel-at-zuarinagar/500018/"
-    },
-    {
-      "id": "9ba5cfb169c0717c",
-      "title": "Cardinal Ferrão urges Goans to keep Christ at centre of Christmas",
-      "source": "The Goan",
-      "published": "2026-12-24T05:11:36+00:00",
-      "category": "General",
-      "summary": "PANAJI: Archbishop of Goa and Daman His Eminence Filipe Neri Cardinal Ferrão has urged Goans to embrace the values of love, simplicity and service this Christmas, while reaching out to the poor, elderly, migrant workers and those in need. In his Christmas message, Cardinal Ferrão said the birth of Jesus Christ, two thousand years ago, reminded humanity that true peace is rooted in love, simplicity and selfless service. “Two thousand years ago, the Almighty entered our world in the quiet humility of a newborn child, showing us that true peace is born of love, simplicity and service,” he said. Referring to Goa’s traditions of warmth, hospitalit",
-      "image": "https://static.prudentmedia.in/thegoan/uploads/news/159185_cardinal-ferrao.jpg",
-      "url": "https://www.thegoan.net/goa-news/cardinal-ferrão-urges-goans-to-keep-christ-at-centre-of-christmas/159185.html"
-    },
-    {
-      "id": "b9831b7bf5756912",
-      "title": "Bicholim police halt mobile tower work after complaints",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:24:00+00:00",
-      "category": "Crime",
-      "summary": "",
-      "image": "https://static.toiimg.com/photo/msid-136995149,imgsize-168543.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/bicholim-police-halt-mobile-tower-work-after-complaints/articleshow/136995150.cms"
-    },
-    {
-      "id": "e9dec5a48616c550",
-      "title": "Sanquelim gets Goa’s 8th astronomy centre",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:23:00+00:00",
-      "category": "General",
-      "summary": "",
-      "image": "https://static.toiimg.com/photo/msid-136995122,imgsize-35085.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/sanquelim-gets-goas-8th-astronomy-centre/articleshow/136995124.cms"
-    },
-    {
-      "id": "35ff4402ebeab4a8",
-      "title": "Goa, Portugal launch digital exchange of centuries-old archival records",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:23:00+00:00",
-      "category": "General",
-      "summary": "",
-      "image": "https://static.toiimg.com/photo/msid-136995137,imgsize-260262.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/goa-portugal-launch-digital-exchange-of-centuries-old-archival-records/articleshow/136995138.cms"
-    },
-    {
-      "id": "be6fbf5db692620f",
-      "title": "Bhadel sculpture removal sparks row at Margao",
-      "source": "Times of India - Goa",
-      "published": "2026-12-24T00:23:00+00:00",
-      "category": "General",
-      "summary": "",
-      "image": "https://static.toiimg.com/photo/msid-136995129,imgsize-203018.cms",
-      "url": "https://timesofindia.indiatimes.com/city/goa/bhadel-sculpture-removal-sparks-row-at-margao/articleshow/136995131.cms"
-    },
-    {
-      "id": "b38bd5afa2970f33",
-      "title": "Online ticket booking to be introduced for Salim Ali Bird Sanctuary: CM - digitalgoa",
-      "source": "Digital Goa",
-      "published": "2026-12-23T13:16:00+00:00",
-      "category": "Politics",
-      "summary": "Goa government will introduce an online ticket booking facility for the Dr Salim Ali Bird Sanctuary at Chorao, enabling domestic and international tourists to book their visits in advance, informed CM Pramod Sawant. He was speaking at the inauguration of renovated ecotourism facilities at the 1.8 sq km sanctuary, including a new Nature Interpretation Centre featuring an immersive 360-degree 4K experience, an administrative block and a food kiosk. He also flagged off a new marine surveillance boat for the Forest Department. Drawing a parallel with Dudhsagar waterfalls, which supports the livelihood of around 250 to 300 jeep operators, Sawant h",
-      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/Online-Tickets-at-Salim-Ali-Sanctuary-1024x683.png",
-      "url": "https://digitalgoa.com/online-ticket-booking-to-be-introduced-for-salim-ali-bird-sanctuary-cm/"
-    },
-    {
-      "id": "f22dd01917363d67",
-      "title": "Eight councillors aligned with Milind Naik quit BJP ahead of his likely Congress induction - digitalgoa",
-      "source": "Digital Goa",
-      "published": "2026-12-23T13:16:00+00:00",
-      "category": "Politics",
-      "summary": "Eight of the 25 councillors of the Mormugao Municipal Council aligned with former minister Milind Naik have resigned from the primary membership of the BJP, days after Naik quit the party. Naik, a three-time BJP MLA from Mormugao, is likely to join the Congress tomorrow.",
-      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/‘Mantri-Milind-Naik-major-beneficiary-of-coal-handling-at-MPT.jpg",
-      "url": "https://digitalgoa.com/eight-councillors-aligned-with-milind-naik-quit-bjp-ahead-of-his-likely-congress-induction/"
-    },
-    {
-      "id": "e45d1615b322ef71",
-      "title": "Two Maharashtra residents arrested with suspected MDMA worth Rs 1.80 lakh at Chicalim - digitalgoa",
-      "source": "Digital Goa",
-      "published": "2026-12-23T13:16:00+00:00",
-      "category": "Crime",
-      "summary": "Vasco Police arrested Ubaid Shaikh of Thane and Faizal Shaikh of Mumbai for allegedly possessing a total of 18 grams of suspected MDMA worth approximately Rs 1.80 lakh during a raid at Adarsh Nagar, Chicalim, on December 22. Police seized 8 grams and 10 grams of the suspected drug from the two accused, respectively. An offence has been registered under the NDPS Act.",
-      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/istockphoto-2218350172-612x612-1.jpg",
-      "url": "https://digitalgoa.com/two-maharashtra-residents-arrested-with-suspected-mdma-worth-rs-1-80-lakh-at-chicalim/"
-    },
-    {
-      "id": "4169b11866844f61",
-      "title": "Karnataka man arrested for duping 62-year-old Raia woman of Rs 14.29 lakh in online job fraud - digitalgoa",
-      "source": "Digital Goa",
-      "published": "2026-12-23T13:16:00+00:00",
-      "category": "Crime",
-      "summary": "Goa Cyber Crime Police have arrested Abbas Ali (46), a resident of Hitnal, Koppal, Karnataka, in connection with a Rs 14.29 lakh online part-time job fraud involving a 62-year-old woman from Raia, Salcete. The accused was arrested on December 22 with the assistance of Karnataka Police and brought to Goa this morning. The complainant was contacted through Telegram with an offer of a part-time job involving online promotion of products. She was allegedly induced to deposit money on the promise of incentives and returns, following which she transferred Rs 14.29 lakh through multiple transactions.",
-      "image": "https://digitalgoa.com/wp-content/uploads/2026/12/istockphoto-2263121786-612x612-1.jpg",
-      "url": "https://digitalgoa.com/karnataka-man-arrested-for-duping-62-year-old-raia-woman-of-rs-14-29-lakh-in-online-job-fraud/"
-    },
-    {
-      "id": "e68a879c42161102",
-      "title": "Salcete’s silent salt pans - The Navhind Times",
+      "id": "ac9495d388b5302f",
+      "title": "Congress leader Rahul Gandhi to interact with Goan students today - The Navhind Times",
       "source": "The Navhind Times",
-      "published": "2026-12-20T18:33:33+00:00",
+      "published": "2026-12-18T20:31:53+00:00",
+      "category": "Politics",
+      "summary": "Congress leader Rahul Gandhi to interact with Goan students today The Navhind Times",
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+      "url": "https://navhindtimes.in/goanews/congress-leader-rahul-gandhi-to-interact-with-goan-students-today/"
+    },
+    {
+      "id": "93464633d5eebbae",
+      "title": "Goan Christmas Kuswar - navhindtimes.in",
+      "source": "The Navhind Times",
+      "published": "2026-12-18T20:13:30+00:00",
       "category": "General",
-      "summary": "Salcete’s silent salt pans The Navhind Times",
+      "summary": "Goan Christmas Kuswar navhindtimes.in",
       "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://navhindtimes.in/bnc-news/salcetes-silent-salt-pans/"
-    },
-    {
-      "id": "8c9557b1f8347d28",
-      "title": "Goa’s first Christmas in 630 CE - navhindtimes.in",
-      "source": "The Navhind Times",
-      "published": "2026-12-20T18:30:39+00:00",
-      "category": "General",
-      "summary": "Goa’s first Christmas in 630 CE navhindtimes.in",
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://navhindtimes.in/opinion/goas-first-christmas-in-630-ce/"
-    },
-    {
-      "id": "d935d585c58b60b6",
-      "title": "‘Language that has many scripts, like Konkani, is truly rich’ - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "2026-12-20T02:17:30+00:00",
-      "category": "Culture",
-      "summary": "‘Language that has many scripts, like Konkani, is truly rich’ The Navhind Times",
-      "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900",
-      "url": "https://navhindtimes.in/goanews/language-that-has-many-scripts-like-konkani-is-truly-rich/"
-    },
-    {
-      "id": "e4e5bfac09cfaf5d",
-      "title": "Goa gets Lucky - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "2026-12-18T20:14:32+00:00",
-      "category": "General",
-      "summary": "Goa gets Lucky The Navhind Times",
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://navhindtimes.in/zest/goa-gets-lucky/"
-    },
-    {
-      "id": "45accbdfe888d36b",
-      "title": "Unpacking Goa’s mixed histories - The Navhind Times",
-      "source": "The Navhind Times",
-      "published": "2026-12-18T20:13:56+00:00",
-      "category": "General",
-      "summary": "Unpacking Goa’s mixed histories The Navhind Times",
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
-      "url": "https://navhindtimes.in/zest/unpacking-goas-mixed-histories/"
+      "url": "https://navhindtimes.in/zest/goan-christmas-kuswar/"
     }
   ]
 }
