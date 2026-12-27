@@ -60,7 +60,6 @@ RSS_FEEDS = {
     "Digital Goa": gnews_rss("site:digitalgoa.com Goa when:7d"),
     "Prudent Media": gnews_rss("site:prudentmedia.in Goa when:7d"),
     "Times of India - Goa": "https://timesofindia.indiatimes.com/rssfeeds/3012535.cms",
-    "Goa Chronicle": "https://goachronicle.com/feed/",
 }
 
 DIRECT_SITES = {
