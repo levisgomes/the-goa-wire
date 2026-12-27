@@ -205,7 +205,7 @@ def is_recent_date(value: Any, max_days: int = MAX_AGE_DAYS) -> bool:
 
 
 GOA_TERMS = [
-    "goa", "goan", "goans", "panaji", "panjim", "margao", "vasco", "mapusa",
+    "goa", "goan", "goans", "the goan", "panaji", "panjim", "margao", "vasco", "mapusa",
     "ponda", "bicholim", "pernem", "canacona", "quepem", "salcete", "bardez",
     "tiswadi", "mormugao", "sanguem", "dharbandora", "sattari", "calangute",
     "baga", "anjuna", "candolim", "colva", "benaulim", "porvorim", "dabolim",
