@@ -57,20 +57,19 @@ def gnews_rss(query: str, gl: str = "IN", ceid: str = "IN:en") -> str:
 
 RSS_FEEDS = {
     "The Navhind Times": gnews_rss("site:navhindtimes.in Goa when:7d"),
-    "Digital Goa": gnews_rss("site:digitalgoa.com Goa when:7d"),
-    "Prudent Media": gnews_rss("site:prudentmedia.in Goa when:7d"),
     "Times of India - Goa": "https://timesofindia.indiatimes.com/rssfeeds/3012535.cms",
 }
 
 DIRECT_SITES = {
+    "The Goan": {
+        "type": "html",
+        "url": "https://www.thegoan.net/",
+        "base_url": "https://www.thegoan.net/",
+    },
     "O Heraldo": {
         "type": "html",
         "url": "https://www.heraldgoa.in/goa",
         "base_url": "https://www.heraldgoa.in/",
-    },
-        "type": "html",
-        "url": "https://www.thegoan.net/goa-news/",
-        "base_url": "https://www.thegoan.net/",
     },
 }
 
