@@ -26,10 +26,10 @@ export default function EditionView({ edition, previous, next, curator, curatorN
   const anchorGroups = allFilters;
 
   return <>
-    <header className="relative isolate min-h-[380px] overflow-hidden bg-ink text-white md:min-h-[440px]">
+    <header className="relative isolate min-h-[260px] overflow-hidden bg-ink text-white sm:min-h-[340px] md:min-h-[420px]">
       <div className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/90 via-[#102820]/58 to-[#102820]/25" />
-      <div className="mx-auto flex min-h-[380px] max-w-7xl flex-col justify-between px-6 py-7 md:min-h-[440px] md:px-10 md:py-9">
+      <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
         <div className="max-w-3xl pb-3">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[.28em] text-[#f2c77e]">Goa, in the know</p>
           <h1 className="font-serif text-5xl font-normal leading-[1.03] tracking-tight sm:text-6xl md:text-7xl">The Goa Wire</h1>
@@ -47,7 +47,7 @@ export default function EditionView({ edition, previous, next, curator, curatorN
     </header>
 
     <main className="mx-auto grid max-w-7xl gap-8 px-5 py-9 md:px-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-12">
-      <aside className="space-y-7 lg:sticky lg:top-6 lg:self-start">
+      <aside className="order-last space-y-6 lg:order-first lg:sticky lg:top-6 lg:self-start">
         <section className="rounded-2xl border border-[#e6e1d6] bg-[#eeece4] p-5"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-leaf"><span className="h-px w-5 bg-saffron" />A note from the curator</div><p className="font-serif text-[15px] leading-7 text-[#48574f]">{curatorNote}</p></section>
         <InrConverter />
         <a href={`mailto:${tipEmail}`} className="inline-flex items-center gap-2 text-sm font-semibold text-leaf underline decoration-[#b5c4ad] underline-offset-4 hover:text-ink">Submit a news tip <span aria-hidden="true">↗</span></a>
@@ -102,9 +102,9 @@ function StoryCard({ article, query, featured }: { article: Article; query: stri
 
 function ArticleThumbnail({ image, category }: { image?: string; category: string }) {
   const initials = category.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join('').toUpperCase() || 'GW';
-  const fallback = <div aria-hidden="true" className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-[#e4e8df] bg-[#f1f3ec] font-serif text-xl text-[#718371]">{initials}</div>;
+  const fallback = <div aria-hidden="true" className="flex h-20 w-20 shrink-0 sm:h-24 sm:w-24 items-center justify-center rounded-xl border border-[#e4e8df] bg-[#f1f3ec] font-serif text-xl text-[#718371]">{initials}</div>;
   if (!image) return fallback;
-  return <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f1f3ec]">
+  return <div className="relative h-20 w-20 shrink-0 sm:h-24 sm:w-24 overflow-hidden rounded-xl bg-[#f1f3ec]">
     {fallback}
     <img src={image} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="absolute inset-0 h-full w-full object-cover" />
   </div>;
