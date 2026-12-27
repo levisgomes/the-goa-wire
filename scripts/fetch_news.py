@@ -68,7 +68,6 @@ DIRECT_SITES = {
         "url": "https://www.heraldgoa.in/goa",
         "base_url": "https://www.heraldgoa.in/",
     },
-    "The Goan": {
         "type": "html",
         "url": "https://www.thegoan.net/goa-news/",
         "base_url": "https://www.thegoan.net/",
