@@ -85,9 +85,10 @@ function HighlightText({ text, query }: { text: string; query: string }) {
   );
 }
 
+const fixQuotes = (s: string) => s.replace(/([A-Za-z])â([A-Za-z])/g, '$1’$2').replace(/(^|[\s(\[])â([^â\n]{1,80}?)â/g, '$1“$2”').replace(/â/g, '’');
 function StoryCard({ article, query, featured }: { article: Article; query: string; featured: boolean }) {
-  const title = clean(article.title || 'Untitled story');
-  const summary = clean(article.summary || 'Visit the publisher for the full report.');
+  const title = fixQuotes(clean(article.title || 'Untitled story'));
+  const summary = fixQuotes(clean(article.summary || 'Visit the publisher for the full report.'));
   const category = article.category || 'Goa News';
   return <article className={`group rounded-2xl border border-[#e8e5dd] bg-white p-5 shadow-[0_2px_10px_rgba(24,51,45,.025)] transition hover:-translate-y-0.5 hover:border-[#d4ddcf] hover:shadow-[0_10px_30px_rgba(24,51,45,.07)] sm:p-6 ${featured ? 'md:p-7' : ''}`}>
     <div className="flex items-start gap-4 sm:gap-5">
