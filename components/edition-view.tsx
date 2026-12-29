@@ -27,10 +27,10 @@ export default function EditionView({ edition, previous, next, curator, curatorN
 
   return <>
     <header className="relative isolate min-h-[260px] overflow-hidden bg-[#f4f1ea] text-[#102820] sm:min-h-[340px] md:min-h-[420px]">
-      <div className="absolute inset-0 -z-20 bg-cover bg-center brightness-110" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f7f4ec]/85 via-[#f7f4ec]/45 to-transparent" />
+      <div className="absolute inset-0 -z-20 bg-cover bg-center contrast-[1.05]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f7f4ec]/52 via-[#f7f4ec]/15 to-transparent" />
       <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
-        <div className="max-w-3xl pb-3">
+        <div className="max-w-3xl pb-3 [text-shadow:0_1px_14px_rgba(255,255,255,0.95)]">
           <p className="mb-3 text-xs font-bold uppercase tracking-[.28em] text-[#8a4f16]">Goa, in the know</p>
           <h1 className="font-serif text-5xl font-bold leading-[1.03] tracking-tight text-[#0d221b] sm:text-6xl md:text-7xl">The Goa Wire</h1>
           <p className="mt-4 text-lg font-semibold text-[#153228] md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
