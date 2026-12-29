@@ -26,24 +26,24 @@ export default function EditionView({ edition, previous, next, curator, curatorN
   const anchorGroups = allFilters;
 
   return <>
-    <header className="relative isolate min-h-[260px] overflow-hidden bg-[#f4f1ea] text-[#102820] sm:min-h-[340px] md:min-h-[420px]">
-      <div className="absolute inset-0 -z-20 bg-cover bg-center contrast-[1.05]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f7f4ec]/52 via-[#f7f4ec]/15 to-transparent" />
+    <header className="relative isolate min-h-[260px] overflow-hidden bg-ink text-white sm:min-h-[340px] md:min-h-[420px]">
+      <div className="absolute inset-0 -z-20 bg-cover bg-center contrast-[1.04]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/90 via-[#102820]/55 to-transparent" />
       <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
-        <div className="max-w-3xl pb-3 [text-shadow:0_1px_14px_rgba(255,255,255,0.95)]">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[.28em] text-[#8a4f16]">Goa, in the know</p>
-          <h1 className="font-serif text-5xl font-bold leading-[1.03] tracking-tight text-[#0d221b] sm:text-6xl md:text-7xl">The Goa Wire</h1>
-          <p className="mt-4 text-lg font-semibold text-[#153228] md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
-          <p className="mt-2.5 text-sm font-semibold text-[#1e3f33]"><span className="font-serif italic">Curated by {curator}</span></p>
+        <div className="max-w-3xl pb-3 drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[.28em] text-[#f2c77e]">Goa, in the know</p>
+          <h1 className="font-serif text-5xl font-normal leading-[1.03] tracking-tight text-white sm:text-6xl md:text-7xl">The Goa Wire</h1>
+          <p className="mt-4 text-lg text-white/95 md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
+          <p className="mt-3 text-sm text-white/90"><span className="font-serif italic">Curated by {curator}</span></p>
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#102820]/25 pt-4">
-          <div className="rounded-xl bg-[#f7f4ec]/75 px-3.5 py-1.5">
-            <div className="text-[11px] font-bold uppercase tracking-[.22em] text-[#8a4f16]">Current edition</div>
-            <div className="mt-0.5 font-serif text-xl font-bold text-[#0d221b]">{dateLabel(`${edition.date}T12:00:00Z`)}</div>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/25 pt-4">
+          <div className="drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
+            <div className="text-[11px] font-semibold uppercase tracking-[.22em] text-[#f2c77e]">Current edition</div>
+            <div className="mt-1 font-serif text-xl text-white">{dateLabel(`${edition.date}T12:00:00Z`)}</div>
           </div>
           <nav aria-label="Edition archive" className="flex items-center gap-2.5 text-sm">
-            {previous ? <a className="rounded-full bg-[#102820] px-4 py-2 font-bold text-white shadow-sm transition hover:bg-[#1a3d31]" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-[#102820]/30 bg-[#f7f4ec]/80 px-4 py-2 font-bold text-[#102820]/50">← Previous day</span>}
-            {next ? <a className="rounded-full bg-[#102820] px-4 py-2 font-bold text-white shadow-sm transition hover:bg-[#1a3d31]" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-[#102820]/30 bg-[#f7f4ec]/80 px-4 py-2 font-bold text-[#102820]/50">Next day →</span>}
+            {previous ? <a className="rounded-full bg-[#f7f4ec] px-4 py-2 font-bold text-[#102820] shadow-sm transition hover:bg-white" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-white/30 bg-[#102820]/70 px-4 py-2 font-bold text-white/55">← Previous day</span>}
+            {next ? <a className="rounded-full bg-[#f7f4ec] px-4 py-2 font-bold text-[#102820] shadow-sm transition hover:bg-white" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-white/30 bg-[#102820]/70 px-4 py-2 font-bold text-white/55">Next day →</span>}
           </nav>
         </div>
       </div>
