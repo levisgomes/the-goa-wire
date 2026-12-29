@@ -30,11 +30,11 @@ export default function EditionView({ edition, previous, next, curator, curatorN
       <div className="absolute inset-0 -z-20 bg-cover bg-center brightness-110 contrast-[1.03]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/82 via-[#102820]/35 to-transparent" />
       <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
-        <div className="max-w-3xl pb-3">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[.28em] text-[#f2c77e]">Goa, in the know</p>
-          <h1 className="font-serif text-5xl font-normal leading-[1.03] tracking-tight sm:text-6xl md:text-7xl">The Goa Wire</h1>
-          <p className="mt-5 text-lg text-white/90 md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
-          <p className="mt-3 text-sm text-white/75"><span className="font-serif italic">Curated by {curator}</span></p>
+        <div className="max-w-3xl pb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[.28em] text-[#f7d08a]">Goa, in the know</p>
+          <h1 className="font-serif text-5xl font-medium leading-[1.03] tracking-tight text-white sm:text-6xl md:text-7xl">The Goa Wire</h1>
+          <p className="mt-5 text-lg font-medium text-white md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
+          <p className="mt-3 text-sm font-medium text-white/95"><span className="font-serif italic">Curated by {curator}</span></p>
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/25 pt-5">
           <div><div className="text-[11px] uppercase tracking-[.22em] text-white/70">Current edition</div><div className="mt-1 font-serif text-xl">{dateLabel(`${edition.date}T12:00:00Z`)}</div></div>
