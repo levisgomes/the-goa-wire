@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import './globals.css';
 import site from '../config/site';
@@ -12,5 +13,6 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'The Goa Wire | Daily Goa News, Headlines & Diaspora Briefing', description, images: ['/images/goa-banner.jpg'] },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}        <Analytics />
+      </body></html>;
 }
