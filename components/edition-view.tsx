@@ -27,8 +27,8 @@ export default function EditionView({ edition, previous, next, curator, curatorN
 
   return <>
     <header className="relative isolate min-h-[260px] overflow-hidden bg-ink text-white sm:min-h-[340px] md:min-h-[420px]">
-      <div className="absolute inset-0 -z-20 bg-cover bg-center contrast-[1.04]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/90 via-[#102820]/55 to-transparent" />
+      <div className="absolute inset-0 -z-20 bg-cover bg-center brightness-115 contrast-[1.05]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/85 via-[#102820]/35 to-transparent" />
       <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
         <div className="max-w-3xl pb-3 drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.28em] text-[#f2c77e]">Goa, in the know</p>
