@@ -30,17 +30,17 @@ export default function EditionView({ edition, previous, next, curator, curatorN
       <div className="absolute inset-0 -z-20 bg-cover bg-center brightness-110 contrast-[1.03]" style={{ backgroundImage: "url('/images/goa-banner.jpg')" }} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102820]/82 via-[#102820]/35 to-transparent" />
       <div className="mx-auto flex min-h-[260px] max-w-7xl flex-col justify-between px-4 py-5 sm:px-6 sm:py-7 md:min-h-[420px] md:px-10 md:py-9">
-        <div className="max-w-3xl pb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+        <div className="max-w-2xl rounded-2xl border border-white/15 bg-[#0d231c]/82 p-5 shadow-lg backdrop-blur-sm sm:p-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[.28em] text-[#f7d08a]">Goa, in the know</p>
           <h1 className="font-serif text-5xl font-medium leading-[1.03] tracking-tight text-white sm:text-6xl md:text-7xl">The Goa Wire</h1>
           <p className="mt-5 text-lg font-medium text-white md:text-xl">Daily News &amp; Diaspora Digest from Goa and the World</p>
           <p className="mt-3 text-sm font-medium text-white/95"><span className="font-serif italic">Curated by {curator}</span></p>
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/25 pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#0c211a]/85 px-4 py-3.5 shadow-lg backdrop-blur-sm sm:px-5">
           <div><div className="text-[11px] uppercase tracking-[.22em] text-white/70">Current edition</div><div className="mt-1 font-serif text-xl">{dateLabel(`${edition.date}T12:00:00Z`)}</div></div>
           <nav aria-label="Edition archive" className="flex items-center gap-2 text-sm">
-            {previous ? <a className="rounded-full border border-white/40 px-4 py-2 font-bold transition hover:bg-white/15" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-white/20 px-4 py-2 font-bold text-white/45">← Previous day</span>}
-            {next ? <a className="rounded-full border border-white/40 px-4 py-2 font-bold transition hover:bg-white/15" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-white/20 px-4 py-2 font-bold text-white/45">Next day →</span>}
+            {previous ? <a className="rounded-full bg-[#f7f4ec] px-4 py-2 font-bold text-[#102820] shadow-sm transition hover:bg-white" href={`/edition/${previous}`}>← Previous day</a> : <span className="rounded-full border border-white/25 bg-[#0c211a]/75 px-4 py-2 font-bold text-white/60">← Previous day</span>}
+            {next ? <a className="rounded-full bg-[#f7f4ec] px-4 py-2 font-bold text-[#102820] shadow-sm transition hover:bg-white" href={`/edition/${next}`}>Next day →</a> : <span className="rounded-full border border-white/25 bg-[#0c211a]/75 px-4 py-2 font-bold text-white/60">Next day →</span>}
           </nav>
         </div>
       </div>
