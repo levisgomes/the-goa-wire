@@ -42,7 +42,7 @@ MAX_ARTICLES_PER_SOURCE = 5
 PREVIOUS_EDITIONS_TO_CHECK = 7
 REQUEST_TIMEOUT = (10, 25)
 GEMINI_DELAY_SECONDS = 1.2
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-2.5-flash-lite"
 
 DATA_DIR = Path("data/editions")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
