@@ -419,19 +419,26 @@ def summarize_with_gemini(title: str, source_text: str) -> str:
         source_text = ""
 
     fallback = source_text[:650].strip()
-    if not GEMINI_API_KEY or not source_text:
+    if not GEMINI_API_KEY:
         return fallback
 
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
     )
-    prompt = (
-        "Write a neutral, factual news summary in 2 or 3 concise sentences. "
-        "Use only facts explicitly present in the supplied article text. "
-        "Do not infer or invent details. Return plain text only.\n\n"
-        f"HEADLINE: {title}\n\nARTICLE TEXT:\n{source_text[:7000]}"
-    )
+    if source_text:
+        prompt = (
+            "Write a neutral, factual news summary in 2 or 3 concise sentences. "
+            "Use only facts explicitly present in the supplied article text. "
+            "Do not infer or invent details. Return plain text only.\n\n"
+            f"HEADLINE: {title}\n\nARTICLE TEXT:\n{source_text[:7000]}"
+        )
+    else:
+        prompt = (
+            "Write a neutral, factual 2-sentence news brief for Goa readers explaining what this headline reports "
+            "and its local context. Do not invent unverified statistics or quotes. Return plain text only.\n\n"
+            f"HEADLINE: {title}"
+        )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": 180},
