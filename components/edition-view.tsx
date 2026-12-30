@@ -50,11 +50,9 @@ export default function EditionView({ edition, previous, next, curator, curatorN
       </div>
     </header>
 
-    <main className="mx-auto grid max-w-7xl gap-8 px-5 py-9 md:px-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-12">
-      <aside className="order-last space-y-6 lg:order-first lg:sticky lg:top-6 lg:self-start">
+    <main className="mx-auto grid max-w-7xl gap-8 px-5 py-9 md:px-10 lg:grid-cols-[230px_minmax(0,1fr)_275px] lg:gap-8 lg:py-12">
+      <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
         <section className="rounded-2xl border border-[#e6e1d6] bg-[#eeece4] p-5"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-leaf"><span className="h-px w-5 bg-saffron" />A note from the curator</div><p className="font-serif text-[15px] leading-7 text-[#48574f]">{curatorNote}</p></section>
-        <PanjimWeather />
-        <InrConverter />
         <a href={`mailto:${tipEmail}`} className="inline-flex items-center gap-2 text-sm font-semibold text-leaf underline decoration-[#b5c4ad] underline-offset-4 hover:text-ink">Submit a news tip <span aria-hidden="true">↗</span></a>
       </aside>
 
@@ -65,6 +63,11 @@ export default function EditionView({ edition, previous, next, curator, curatorN
         {stories.length ? <div className="space-y-4">{stories.map((article, index) => <StoryCard key={article.id || `${article.title}-${index}`} article={article} query={query} featured={filter === 'Top Stories' || (filter === 'All' && index === 0)} />)}</div> : <div className="rounded-2xl border border-dashed border-[#d5d2c8] px-6 py-14 text-center"><p className="font-serif text-xl text-ink">No stories found</p><p className="mt-2 text-sm text-[#778078]">Try another search or category.</p></div>}
         <p className="mt-8 text-xs leading-5 text-[#8a908a]">Headlines and summaries are provided for news discovery. All reporting belongs to the original publishers; follow the source link to read the full story.</p>
       </section>
+
+      <aside aria-label="Live Goa utilities" className="order-first grid gap-4 sm:grid-cols-2 lg:order-none lg:grid-cols-1 lg:sticky lg:top-6 lg:self-start">
+        <PanjimWeather />
+        <InrConverter />
+      </aside>
     </main>
     <footer className="border-t border-[#e4e0d7] bg-[#efede6]"><div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-[#747d75] sm:flex-row sm:items-center sm:justify-between md:px-10"><span>© {new Date().getFullYear()} The Goa Wire · An independent community digest</span><span>Curated by {curator}</span></div></footer>
   </>;
