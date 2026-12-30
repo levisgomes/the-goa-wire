@@ -1,5 +1,6 @@
 'use client';
 import { InrConverter } from './inr-converter';
+import { PanjimWeather } from './panjim-weather';
 
 import { useMemo, useState } from 'react';
 import type { Article, Edition } from '../lib/editions';
@@ -52,6 +53,7 @@ export default function EditionView({ edition, previous, next, curator, curatorN
     <main className="mx-auto grid max-w-7xl gap-8 px-5 py-9 md:px-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-12">
       <aside className="order-last space-y-6 lg:order-first lg:sticky lg:top-6 lg:self-start">
         <section className="rounded-2xl border border-[#e6e1d6] bg-[#eeece4] p-5"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-leaf"><span className="h-px w-5 bg-saffron" />A note from the curator</div><p className="font-serif text-[15px] leading-7 text-[#48574f]">{curatorNote}</p></section>
+        <PanjimWeather />
         <InrConverter />
         <a href={`mailto:${tipEmail}`} className="inline-flex items-center gap-2 text-sm font-semibold text-leaf underline decoration-[#b5c4ad] underline-offset-4 hover:text-ink">Submit a news tip <span aria-hidden="true">↗</span></a>
       </aside>
